@@ -16,6 +16,7 @@ import { docStyleChoice } from './docstyle.js';
 import { isDocDirty } from './document.js';
 import { splitDir } from './layout.js';
 import { refreshHighlight } from './highlight.js';
+import { updateMarkerNav } from './markers.js';
 
 /* --------------------------------------------------------- render ---- */
 export function readConfig() {
@@ -93,6 +94,7 @@ export function render() {
   refreshHighlight();
   if (syncOn) { reanchorPreview(); }
   updateStatus();
+  updateMarkerNav(toks);
   deriveTitle();
   saveState();
 }

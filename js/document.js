@@ -4,6 +4,7 @@ import { docTitle } from './util.js';
 import { LS_CFG, LS_DOC, LS_SAVED, MD_ACCEPT_TYPES } from './constants.js';
 import { SAMPLE } from './sample.js';
 import { readConfig, render, updateStatus } from './render.js';
+import { convertHardBreaks, normalizeHardBreaks } from './hardbreak.js';
 import { applyCfgToControls, buildMarkdownWithSettings, parseSettingsComment, resetControlsToDefaults, stripSettingsComment, syncDocSettings } from './settings.js';
 
 /* ------------------------------------------------------- file ops ---- */
@@ -110,6 +111,7 @@ function pickAndSave(text, fname, done) {
 }
 
 export function saveMarkdown(done) {
+  normalizeHardBreaks();          /* two trailing spaces become a backslash before the text is saved */
   syncDocSettings();              /* the settings variable is the save source */
   var text = buildMarkdownWithSettings();
   var fname = saveName();
@@ -124,7 +126,8 @@ export function saveMarkdown(done) {
 
 export function adoptMarkdown(text, handle) {
   var cfg = parseSettingsComment(text);
-  editor.value = stripSettingsComment(text);  /* header never enters the pane */
+  /* header never enters the pane; hard breaks come in as a trailing backslash */
+  editor.value = convertHardBreaks(stripSettingsComment(text), { trimEnd: true });
   if (cfg) { applyCfgToControls(cfg, true); }   /* the file's own settings win; the reader's view setup stays */
   else { resetControlsToDefaults(undefined, true); }     /* no header comment: document defaults */
   syncDocSettings();

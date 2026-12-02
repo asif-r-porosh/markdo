@@ -170,6 +170,15 @@ export function measureEditorLines() {
   }
 }
 
+/* bring a logical editor line (0-based) into view, a third of the way down the pane;
+   the scroll event then carries the preview along through the normal sync */
+export function revealEditorLine(i) {
+  if (!lineTops || i >= lineTops.length) { measureEditorLines(); }
+  if (!lineTops || !lineTops.length) { return; }
+  var y = lineTops[Math.min(i, lineTops.length - 1)];
+  editor.scrollTop = Math.max(0, y - Math.round(editor.clientHeight / 3));
+}
+
 export function scheduleMeasure() {
   clearTimeout(measureTimer);
   measureTimer = setTimeout(measureEditorLines, 120);

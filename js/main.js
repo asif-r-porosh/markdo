@@ -20,6 +20,7 @@ import './theme.js';
 import './docstyle.js';
 import './document.js';
 import './markers.js';
+import './hardbreak.js';
 import './highlight.js';
 import './layout.js';
 import './events.js';
@@ -38,6 +39,8 @@ import { initLayout } from './layout.js';
 import { isDocDirty, loadState } from './document.js';
 import { buildDropdowns } from './dropdowns.js';
 import { initMenubar } from './menubar.js';
+import { initHardBreaks } from './hardbreak.js';
+import { initMarkerNav } from './markers.js';
 import { startFontPack } from './fontpack.js';
 
 /* ------------------------------------------------------------ init ---- */
@@ -47,6 +50,8 @@ initMenubar();       /* wire the File / Format / Layout menubar */
 initSync();          /* after loadState: LS_SYNC wins over the reset */
 initLayout();        /* same for the saved pane layout */
 initTheme();
+initMarkerNav();     /* status bar arrows: previous / next page break and line break */
+initHardBreaks();   /* live: two trailing spaces become a backslash once the cursor leaves the line */
 render();
 
 /* webfonts landing after first paint change text metrics; re-paginate once
