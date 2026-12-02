@@ -43,11 +43,29 @@ export function cycleLayout(step) {
   setLayout(LAYOUTS[(i + (step < 0 ? -1 : 1) + LAYOUTS.length) % LAYOUTS.length]);
 }
 
+/* Swap panes: the editor and the preview trade places, in the vertical and the
+   horizontal split. Same kind of preference as the layout: remembered here, never in the file. */
+var LS_SWAP = 'mdpdf.swap';
+export var swapped = false;
+export function setSwap(on, persist) {
+  swapped = !!on;
+  if (swapped) { document.body.setAttribute('data-swap', '1'); } else { document.body.removeAttribute('data-swap'); }
+  if (persist !== false) {
+    try { localStorage.setItem(LS_SWAP, swapped ? '1' : '0'); } catch (e) { /* storage unavailable */ }
+  }
+  updateZoom();
+  scheduleMeasure();
+}
+export function toggleSwap() { setSwap(!swapped); }
+
 /* after loadState: the saved layout wins over the reset to defaults */
 export function initLayout() {
   var saved = null;
   try { saved = localStorage.getItem(LS_LAYOUT); } catch (e) { /* ignore */ }
   setLayout(saved, false);
+  var sw = null;
+  try { sw = localStorage.getItem(LS_SWAP); } catch (e) { /* ignore */ }
+  setSwap(sw === '1', false);
 }
 
 /* -------------------------------------------------------- splitter ---- */
@@ -67,7 +85,7 @@ splitter.addEventListener('pointermove', function (e) {
   /* fraction of the axis the EDITOR pane should occupy; in a reversed
      stack the editor hugs the far edge, so measure from that edge */
   var frac;
-  if (!col) { frac = (e.clientX - r.left) / r.width; }
+  if (!col) { frac = rev ? (r.right - e.clientX) / r.width : (e.clientX - r.left) / r.width; }
   else if (rev) { frac = (r.bottom - e.clientY) / r.height; }
   else { frac = (e.clientY - r.top) / r.height; }
   frac = Math.min(0.85, Math.max(0.15, frac));

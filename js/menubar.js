@@ -4,7 +4,7 @@ import { closeDocument, newDocument, openDocument, saveMarkdown } from './docume
 import { openHfDialog } from './hfdialog.js';
 import { editorRedo, editorUndo } from './markers.js';
 import { exportDocx, printWhenFontsReady } from './export.js';
-import { cycleLayout, LAYOUT_NAMES, LAYOUTS, setLayout, splitDir } from './layout.js';
+import { cycleLayout, LAYOUT_NAMES, LAYOUTS, setLayout, splitDir, swapped, toggleSwap } from './layout.js';
 import { ddClose, ddLabel, ddOpenIdx } from './dropdowns.js';
 
 /* ------------------------------------------- menubar panels ---------- */
@@ -31,8 +31,14 @@ var MB_MENUS = [
     }).concat([
       { sep: true },
       { lab: 'Next layout', fn: function () { cycleLayout(1); }, hint: 'Ctrl/Cmd+]', pad: true },
-      { lab: 'Previous layout', fn: function () { cycleLayout(-1); }, hint: 'Ctrl/Cmd+[', pad: true }
-  ]) },
+      { lab: 'Previous layout', fn: function () { cycleLayout(-1); }, hint: 'Ctrl/Cmd+[', pad: true },
+      { sep: true },
+      { lab: 'Swap panes', fn: toggleSwap, hint: 'Ctrl/Cmd+\\', on: function () { return swapped; }, id: 'swapBtn' }
+  ]), pickersLast: true, pickers: [
+    { sel: 'edFont', label: 'Editor font' },
+    { sel: 'edSize', label: 'Editor size' },
+    { sel: 'edBg',   label: 'Editor background' }
+  ] },
   { btn: 'mbFormatBtn', menu: 'mbFormatMenu', pickers: [
     { sel: 'docStyle',   label: 'Style' },
     { sel: 'headFont',   label: 'Header font' },
@@ -194,12 +200,16 @@ function mbAppendAction(menu, a) {
   b.setAttribute('role', 'menuitem');
   if (a.id) { b.id = a.id; }          /* stable ids for tests + docxBtn state */
   if (a.tip) { b.title = a.tip; }     /* hover text */
-  if (a.radio !== undefined || a.pad) {
+  if (a.radio !== undefined || a.pad || a.on) {
     /* a check column: ticked for the current choice, an empty slot keeps the labels aligned */
     b.innerHTML = MB_CHECK;
     if (a.radio !== undefined) {
       b.setAttribute('role', 'menuitemradio');
       b.setAttribute('aria-checked', String(splitDir === a.radio));
+    }
+    if (a.on) {
+      b.setAttribute('role', 'menuitemcheckbox');
+      b.setAttribute('aria-checked', String(!!a.on()));
     }
   }
   var face = document.createElement('span');
@@ -226,7 +236,8 @@ function mbBuildPanel(m) {
   var menu = m.menu;
   menu.textContent = '';
   mbCloseSub();
-  if (m.def.pickers) {
+  function addPickers() {
+    if (!m.def.pickers) { return; }
     m.def.pickers.forEach(function (p) {
       var sel = document.getElementById(p.sel);
       var row = document.createElement('button');
@@ -258,8 +269,13 @@ function mbBuildPanel(m) {
       menu.appendChild(row);
     });
   }
+  if (!m.def.pickersLast) { addPickers(); }
   if (m.def.actions) {
     m.def.actions.forEach(function (a) { mbAppendAction(menu, a); });
+  }
+  if (m.def.pickersLast) {
+    mbAppendAction(menu, { sep: true });
+    addPickers();
   }
 }
 function mbOpen(idx) {

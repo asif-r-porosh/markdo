@@ -65,6 +65,13 @@ function beginOpen() {
 }
 export function openDocument() { requestDocSwitch('open'); }
 
+/* a file dropped on the window: the same guard as Open, but the text is already read */
+var pendingDrop = null;
+export function openDroppedFile(text, handle) {
+  pendingDrop = { text: text, handle: handle || null };
+  requestDocSwitch('dropped');
+}
+
 function saveName() {
   var t = docTitle(editor.value, 'markdown-document');
   return /\.md$/i.test(t) ? t : t + '.md';
@@ -157,7 +164,8 @@ export function isDocDirty() {
 var SWITCH_MSG = {
   close: 'Save them before closing this document?',
   open: 'Save them before opening another file?',
-  new: 'Save them before starting a new document?'
+  new: 'Save them before starting a new document?',
+  dropped: 'Save them before opening the dropped file?'
 };
 function requestDocSwitch(kind) {
   if (!isDocDirty()) { runDocSwitch(kind); return; }
@@ -170,6 +178,10 @@ function requestDocSwitch(kind) {
 }
 export function runDocSwitch(kind) {
   if (kind === 'open') { beginOpen(); return; }
+  if (kind === 'dropped') {
+    if (pendingDrop) { var d = pendingDrop; pendingDrop = null; adoptMarkdown(d.text, d.handle); }
+    return;
+  }
   closeToNew();                  /* 'close' and 'new' both hand over a fresh untitled document */
 }
 function closeToNew() {

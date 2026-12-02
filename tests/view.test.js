@@ -31,14 +31,17 @@ test('v1. View menu lists the four layouts, ticks the current one, and the statu
   assert.equal(await layoutOf(page), 'v');
   await page.click('#mbViewBtn');
   const rows = await page.evaluate(function () {
-    return Array.from(document.querySelectorAll('#mbViewMenu .dd-opt')).map(function (b) {
+    return Array.from(document.querySelectorAll('#mbViewMenu .dd-opt:not(.mrow)')).map(function (b) {
       const hint = b.querySelector('.dd-hint');
       return { text: b.querySelector('.dd-face').textContent, hint: hint ? hint.textContent : '', checked: b.getAttribute('aria-checked') };
     });
   });
   assert.deepEqual(rows.map(function (r) { return r.text; }),
-    ['Vertical split', 'Horizontal split', 'Editor only', 'Preview only', 'Next layout', 'Previous layout']);
-  assert.deepEqual(rows.slice(4).map(function (r) { return r.hint; }), ['Ctrl/Cmd+]', 'Ctrl/Cmd+[']);
+    ['Vertical split', 'Horizontal split', 'Editor only', 'Preview only', 'Next layout', 'Previous layout', 'Swap panes']);
+  assert.deepEqual(rows.slice(4).map(function (r) { return r.hint; }), ['Ctrl/Cmd+]', 'Ctrl/Cmd+[', 'Ctrl/Cmd+\\']);
+  assert.deepEqual(await page.evaluate(function () {
+    return Array.from(document.querySelectorAll('#mbViewMenu .mrow .mrow-lab')).map(function (e) { return e.textContent; });
+  }), ['Editor font', 'Editor size', 'Editor background']);
   assert.deepEqual(rows.slice(0, 4).map(function (r) { return r.checked; }), ['true', 'false', 'false', 'false']);
   assert.deepEqual(page.errors, []);
 });

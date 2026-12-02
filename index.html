@@ -139,6 +139,28 @@
     </select>
   </div>
 
+  <!-- Reader preferences of the editing pane (View menu): remembered in this browser, never saved in a .md. -->
+  <div id="viewState" hidden>
+    <select id="edFont" title="Editor font"></select>
+    <select id="edSize" title="Editor font size">
+      <option value="11">11 px</option>
+      <option value="12">12 px</option>
+      <option value="13">13 px</option>
+      <option value="13.5" selected>13.5 px</option>
+      <option value="14">14 px</option>
+      <option value="15">15 px</option>
+      <option value="16">16 px</option>
+      <option value="18">18 px</option>
+      <option value="20">20 px</option>
+    </select>
+    <select id="edBg" title="Editor background">
+      <option value="default" selected>Default</option>
+      <option value="warm">Warm</option>
+      <option value="cool">Cool</option>
+      <option value="contrast">High contrast</option>
+    </select>
+  </div>
+
   <div id="closeDialog" class="modal" hidden>
     <div class="modal-card" role="alertdialog" aria-modal="true" aria-labelledby="cdTitle" aria-describedby="cdMsg">
       <h2 id="cdTitle">Unsaved changes</h2>

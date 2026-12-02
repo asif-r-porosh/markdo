@@ -302,7 +302,7 @@
 
   /* ---------------------------------------------------------- panes ---- */
   #main{ display: flex; flex: 1 1 auto; min-height: 0; }
-  #editorPane{ flex: 0 1 50%; min-width: 0; min-height: 0; display: flex; background: var(--bg-surface); position: relative; }
+  #editorPane{ flex: 0 1 50%; min-width: 0; min-height: 0; display: flex; background: var(--ed-bg, var(--bg-surface)); position: relative; }
   #previewPane{ flex: 0 1 50%; min-width: 0; min-height: 0; display: flex; }
   #splitter{
     flex: 0 0 7px; cursor: col-resize; background: transparent;
@@ -319,6 +319,8 @@
   }
   #splitter:hover::after, body.dragging #splitter::after{ opacity: 1; }
   body.dragging{ cursor: col-resize; user-select: none; }
+  /* a file is being dragged over the window: a dashed frame says where it will land */
+  body.dropping #main{ outline: 2px dashed var(--accent); outline-offset: -6px; }
   body.dragging iframe, body.dragging textarea{ pointer-events: none; }
 
   /* split direction: v = side-by-side (default), h = preview above editor.
@@ -333,6 +335,18 @@
   }
   body[data-split="h"].dragging{ cursor: row-resize; }
 
+  /* View > Swap panes: the editor takes the other side (vertical) or the other end (horizontal) */
+  body[data-swap="1"][data-split="v"] #main{ flex-direction: row-reverse; }
+  body[data-swap="1"][data-split="h"] #main{ flex-direction: column; }
+
+  /* View > Editor background: tones that keep the theme's text and colouring readable */
+  body[data-edbg="warm"]{ --ed-bg: #FBF6EA; }
+  body[data-edbg="cool"]{ --ed-bg: #F1F5FA; }
+  body[data-edbg="contrast"]{ --ed-bg: #FFFFFF; }
+  html[data-theme="dark"] body[data-edbg="warm"]{ --ed-bg: #211C15; }
+  html[data-theme="dark"] body[data-edbg="cool"]{ --ed-bg: #151B26; }
+  html[data-theme="dark"] body[data-edbg="contrast"]{ --ed-bg: #0A0A0A; }
+
   /* View menu: e = editor only, p = preview only. The hidden pane is taken out of the flow
      but keeps its layout (visibility, not display): pagination and linked scrolling
      measure it. The visible pane takes the whole row, whatever the splitter set. */
@@ -345,12 +359,12 @@
   body[data-split="e"] #editorPane, body[data-split="p"] #previewPane{ flex: 1 1 100% !important; }
 
   #editor, #editorHl{
-    padding: 16px 18px; font-family: var(--editor-font); font-size: 13.5px; line-height: 1.6;
+    padding: 16px 18px; font-family: var(--editor-font); font-size: var(--editor-size, 13.5px); line-height: 1.6;
     tab-size: 2; letter-spacing: normal; font-weight: 400; font-style: normal;
   }
   #editor{
     flex: 1 1 auto; width: 100%; border: 0; outline: none; resize: none;
-    color: var(--text-1); background: var(--bg-surface); caret-color: var(--accent);
+    color: var(--text-1); background: var(--ed-bg, var(--bg-surface)); caret-color: var(--accent);
   }
   #editor::selection{ background: var(--selection); }
   /* markdown colouring: a coloured copy behind a transparent textarea (js/highlight.js) */

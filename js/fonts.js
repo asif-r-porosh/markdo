@@ -109,6 +109,10 @@ function fillCodeFontSelect(sel) {
     .concat(CODE_FONT_OPTIONS)
     .forEach(function (f) { sel.appendChild(makeFontOption(f)); });
 }
+/* the editor pane may use any face: the bundled sans, serif, mono and Bangla fonts plus the machine mono */
+export function fillEditorFontSelect(sel) {
+  FONT_OPTIONS.concat(CODE_FONT_OPTIONS).forEach(function (f) { sel.appendChild(makeFontOption(f)); });
+}
 fillFontSelect(headFontSel);
 fillFontSelect(bodyFontSel);
 fillCodeFontSelect(codeFontSel);
