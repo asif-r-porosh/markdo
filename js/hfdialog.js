@@ -45,6 +45,14 @@ function hfBuildRow(r) {
     txt.value = hfDraft[r.k].text;
     fields.appendChild(txt);
   }
+  if (r.k !== 'pg') {
+    fields.appendChild(document.createTextNode(' From page '));
+    var from = document.createElement('input');
+    from.type = 'number'; from.min = '1'; from.step = '1';
+    from.className = 'numin hf-from'; from.value = String(hfDraft[r.k].off || 1);
+    from.title = 'First page that shows this text; earlier pages stay without it (preview and PDF). A DOCX shows it on every page, because Word sets its own page breaks.';
+    fields.appendChild(from);
+  }
   row.appendChild(fields);
   var pos = el('span', 'hf-pos');
   var side = document.createElement('select');
@@ -148,6 +156,9 @@ hfRowsEl.addEventListener('change', function (e) {
   } else if (e.target.classList.contains('hf-off')) {
     hfDraft.pg.off = clampInt(e.target.value, 1, 9999, 1);
     e.target.value = String(hfDraft.pg.off);
+  } else if (e.target.classList.contains('hf-from')) {
+    hfDraft[k].off = clampInt(e.target.value, 1, 9999, 1);
+    e.target.value = String(hfDraft[k].off);
   } else if (e.target.classList.contains('hf-text')) {
     hfDraft[k].text = e.target.value.slice(0, 120);
   } else if (e.target.classList.contains('hf-side') || e.target.classList.contains('hf-al')) {

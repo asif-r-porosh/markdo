@@ -135,3 +135,50 @@ test('hf8. the offset tooltip is honest about DOCX', async function () {
   assert.match(tip, /DOCX/);
   assert.match(tip, /preview and PDF/);
 });
+
+test('hf9. each running text can start on its own page; the page number keeps its own offset', async function () {
+  const page = await app();
+  await H.setDoc(page, threePages());
+  const n = await H.previewPageCount(page);
+  assert.ok(n >= 3);
+  await openHf(page);
+  await rowOn(page, 't1').check();
+  await page.fill('#hfRows .hf-row[data-k="t1"] .hf-text', 'Alpha');
+  await page.fill('#hfRows .hf-row[data-k="t1"] .hf-from', '2');
+  await rowOn(page, 't2').check();
+  await page.fill('#hfRows .hf-row[data-k="t2"] .hf-text', 'Beta');
+  await page.fill('#hfRows .hf-row[data-k="t2"] .hf-from', '3');
+  await rowOn(page, 'pg').check();
+  await page.click('#hfOk');
+  const r = await running(page);
+  const has = function (p, s) { return p.join('|').indexOf(s) >= 0; };
+  assert.equal(has(r[0], 'Alpha'), false, 'Alpha is absent on page 1');
+  assert.equal(has(r[1], 'Alpha'), true, 'and present from page 2');
+  assert.equal(has(r[1], 'Beta'), false, 'Beta is absent on page 2');
+  assert.equal(has(r[2], 'Beta'), true, 'and present from page 3');
+  assert.equal(has(r[n - 1], 'Alpha'), true, 'and on every later page');
+  assert.equal(has(r[0], '1/' + n), true, 'the page number is unchanged');
+});
+
+test('hf10. the start page is validated, remembered when the file is saved, and the default is page 1', async function () {
+  const page = await app();
+  await H.setDoc(page, threePages());
+  await openHf(page);
+  assert.equal(await page.inputValue('#hfRows .hf-row[data-k="t3"] .hf-from'), '1');
+  await rowOn(page, 't3').check();
+  await page.fill('#hfRows .hf-row[data-k="t3"] .hf-text', 'Gamma');
+  await page.fill('#hfRows .hf-row[data-k="t3"] .hf-from', '0');
+  await page.press('#hfRows .hf-row[data-k="t3"] .hf-from', 'Tab');
+  assert.equal(await page.inputValue('#hfRows .hf-row[data-k="t3"] .hf-from'), '1', 'below 1 falls back to 1');
+  await page.fill('#hfRows .hf-row[data-k="t3"] .hf-from', '2');
+  await page.click('#hfOk');
+  const dl = await H.pressAndDownload(page, function () { return page.keyboard.press('Control+s'); });
+  const text = require('node:fs').readFileSync(await dl.path(), 'utf8');
+  assert.match(text, /"t3":\{"on":true,"text":"Gamma","off":2/);
+  await H.setDoc(page, 'other\n');
+  await page.setInputFiles('#fileInput', { name: 'hf.md', mimeType: 'text/markdown', buffer: Buffer.from(text) });
+  await page.waitForFunction(function () { return document.querySelector('#editor').value.indexOf('para') === 0; });
+  const r = await running(page);
+  assert.equal(r[0].join('|').indexOf('Gamma') >= 0, false);
+  assert.equal(r[1].join('|').indexOf('Gamma') >= 0, true);
+});

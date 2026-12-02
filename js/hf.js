@@ -22,11 +22,11 @@ export var HF_ROWS = [
 export function defaultHfCfg() {
   return {
     pg: { on: false, off: 1, pos: 'FR' },
-    dt: { date: false, time: false, pos: 'FL' },
-    t1: { on: false, text: '', pos: 'HL' },
-    t2: { on: false, text: '', pos: 'HR' },
-    t3: { on: false, text: '', pos: 'FL' },
-    t4: { on: false, text: '', pos: 'FR' }
+    dt: { date: false, time: false, off: 1, pos: 'FL' },
+    t1: { on: false, text: '', off: 1, pos: 'HL' },
+    t2: { on: false, text: '', off: 1, pos: 'HR' },
+    t3: { on: false, text: '', off: 1, pos: 'FL' },
+    t4: { on: false, text: '', off: 1, pos: 'FR' }
   };
 }
 function hfPosOk(p) { return Object.prototype.hasOwnProperty.call(HF_POS, p); }
@@ -48,6 +48,7 @@ export function normalizeHf(c) {
   if (c.dt) {
     out.dt = {
       date: !!c.dt.date, time: !!c.dt.time,
+      off: clampInt(c.dt.off, 1, 9999, 1),
       pos: hfPosOk(c.dt.pos) ? c.dt.pos : d.dt.pos
     };
   }
@@ -56,6 +57,7 @@ export function normalizeHf(c) {
       out[k] = {
         on: !!c[k].on,
         text: String(c[k].text == null ? '' : c[k].text).slice(0, 120),
+        off: clampInt(c[k].off, 1, 9999, 1),
         pos: hfPosOk(c[k].pos) ? c[k].pos : d[k].pos
       };
     }
@@ -97,7 +99,8 @@ export function buildHfSlots(cfg) {
     if (!hfRowEnabled(cfg, r.k)) { return; }
     var pos = cfg[r.k].pos;
     if (slots[pos]) { return; }               /* taken by an earlier row */
-    var slot = { kind: r.k === 'pg' ? 'pg' : 'text', key: r.k, pos: pos };
+    /* off: the first page that shows this text (the page number keeps its own meaning, see applyRunningHF) */
+    var slot = { kind: r.k === 'pg' ? 'pg' : 'text', key: r.k, pos: pos, off: r.k === 'pg' ? 1 : cfg[r.k].off };
     if (r.k === 'dt') {
       var bits = [];
       if (cfg.dt.date) { bits.push(hfDateString(new Date())); }
@@ -137,6 +140,7 @@ export function applyRunningHF() {
   Array.prototype.forEach.call(pagesEl.children, function (pg, i) {
     Object.keys(slots).forEach(function (pos) {
       if (pos === 'pg' || !slots[pos]) { return; }
+      if (slots[pos].kind === 'text' && i < slots[pos].off - 1) { return; }   /* starts on a later page */
       var d = el('div', 'rhf rhf-' + pos.toLowerCase());
       if (slots[pos].kind === 'pg') {
         d.textContent = (i < off - 1 || total < 1) ? '' : (i - off + 2) + '/' + total;
