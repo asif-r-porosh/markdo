@@ -546,7 +546,7 @@
   .stat-actions{ margin-left: auto; display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
   #statusbar .tbtn{ padding: 3px 8px; }
   /* previous / next marker arrows: lean and slim, one pair per marker kind */
-  .mnav{ display: inline-flex; align-items: center; gap: 1px; margin-right: 8px; color: var(--text-3); }
+  .mnav{ display: inline-flex; align-items: center; gap: 1px; margin-right: 12px; color: var(--text-3); }
   .mnbtn{
     border: 0; background: transparent; color: inherit; font: inherit; line-height: 1;
     padding: 2px 5px; border-radius: 4px; cursor: pointer;
@@ -554,7 +554,7 @@
   .mnbtn:hover:not(:disabled){ background: var(--bg-subtle); color: var(--text-1, inherit); }
   .mnbtn:disabled{ opacity: .35; cursor: default; }
   .mnbtn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
-  .mnlab{ min-width: 1.2ch; text-align: center; color: var(--text-2); }
+  .mnlab{ min-width: 1.2ch; text-align: center; white-space: nowrap; color: var(--text-2); }
   /* the View (zoom) menu lives in the bottom bar, so it opens upward */
   #statusbar .dd-menu{ top: auto; bottom: calc(100% + 8px); left: auto; right: 0; }
   #statusbar .dd .chev{ transform: rotate(180deg); }

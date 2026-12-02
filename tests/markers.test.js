@@ -117,12 +117,12 @@ test('b8. opening a file converts its hard breaks and leaves the document clean'
 /* ------------------------------------------------------- navigation ---- */
 const DOC = '# Top\n\ntext\n\n<!--pagebreak-->\n\nmid\n\n<!--linebreak-->\n\n```\n<!--pagebreak-->\n```\n\nmore\n\n<!--pagebreak-->\n\nend\n\n<!--linebreak-->\n';
 
-test('n1. the status bar holds the two pairs, in the order arrow, symbol, arrow', async function () {
+test('n1. the status bar holds the two pairs, in the order arrow, label, arrow', async function () {
   const { page } = await H.openApp(env);
   const rows = await page.evaluate(function () {
     return Array.from(document.querySelectorAll('#statusbar .mnav')).map(function (g) { return g.textContent.trim(); });
   });
-  assert.deepEqual(rows, ['←¶→', '←↵→']);
+  assert.deepEqual(rows, ['←P ↵→', '←L ↵→']);
 });
 
 test('n2. next and previous visit each page break, skip the one inside code, and wrap around', async function () {
