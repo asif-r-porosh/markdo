@@ -97,7 +97,9 @@ export function buildSyncMap() {
     var a = parseInt(node.getAttribute('data-l0'), 10);
     var b = parseInt(node.getAttribute('data-l1'), 10);
     if (!(a >= 1)) { return; }
-    var r = node.getBoundingClientRect();
+    /* a heading carries space above it inside its block; the anchor is the heading itself */
+    var h = node.firstElementChild;
+    var r = (h && /^H[1-6]$/.test(h.tagName) && node.classList.contains('blk') ? h : node).getBoundingClientRect();
     syncMap.push({
       el: node, l0: a, l1: (b >= a ? b : a),
       y: (r.top - pr.top) / z        /* unscaled content px */

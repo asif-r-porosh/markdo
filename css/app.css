@@ -571,6 +571,17 @@
   .page-content h3{ font-size: 1.22em; }
   .page-content h4{ font-size: 1.08em; }
   .page-content h5,.page-content h6{ font-size: 1em; }
+  /* heading rhythm (BACKLOG_018): a little air between letters, and more space above a heading
+     than below it, so it clings to the text it introduces. The selector matches the
+     `.blk > *` margin reset in strength; a heading that starts a page gets no top space. */
+  .page-content h1,.page-content h2,.page-content h3,
+  .page-content h4,.page-content h5,.page-content h6{ letter-spacing: .012em; }
+  .page-content > .blk > h1{ margin-top: .5em; }
+  .page-content > .blk > h2{ margin-top: .6em; }
+  .page-content > .blk > h3{ margin-top: .55em; }
+  .page-content > .blk > h4,.page-content > .blk > h5,.page-content > .blk > h6{ margin-top: .5em; }
+  .page-content > .blk:first-child > h1,.page-content > .blk:first-child > h2,.page-content > .blk:first-child > h3,
+  .page-content > .blk:first-child > h4,.page-content > .blk:first-child > h5,.page-content > .blk:first-child > h6{ margin-top: 0; }
   .page-content p{ orphans: 2; widows: 2; }
   .page-content a{ color: var(--doc-link); }
   .page-content ul,.page-content ol{ padding-left: 1.5em; }
