@@ -2,6 +2,7 @@
 import { FONT_GROUPS, fontStack } from './fonts.js';
 import { closeDocument, newDocument, openDocument, saveMarkdown } from './document.js';
 import { openHfDialog } from './hfdialog.js';
+import { openFind } from './find.js';
 import { editorRedo, editorUndo } from './markers.js';
 import { exportDocx, printWhenFontsReady } from './export.js';
 import { cycleLayout, LAYOUT_NAMES, LAYOUTS, setLayout, splitDir, swapped, toggleSwap } from './layout.js';
@@ -24,7 +25,10 @@ var MB_MENUS = [
   ] },
   { btn: 'mbEditBtn', menu: 'mbEditMenu', actions: [
     { lab: 'Undo', fn: editorUndo, hint: 'Ctrl/Cmd+Z' },
-    { lab: 'Redo', fn: editorRedo, hint: 'Ctrl+Y \u00b7 Cmd+Shift+Z' }
+    { lab: 'Redo', fn: editorRedo, hint: 'Ctrl+Y \u00b7 Cmd+Shift+Z' },
+    { sep: true },
+    { lab: 'Find', fn: function () { openFind(false); }, hint: 'Ctrl/Cmd+F', id: 'findBtn' },
+    { lab: 'Find and replace', fn: function () { openFind(true); }, hint: 'Ctrl+H \u00b7 Alt+Cmd+F', id: 'replBtn' }
   ] },
   { btn: 'mbViewBtn', menu: 'mbViewMenu', actions: LAYOUTS.map(function (k) {
       return { lab: LAYOUT_NAMES[k], fn: function () { setLayout(k); }, radio: k, id: 'layout-' + k };

@@ -8,6 +8,7 @@ import { openDocument, saveMarkdown } from './document.js';
 import { printWhenFontsReady } from './export.js';
 import { insertLinebreak, insertPagebreak } from './markers.js';
 import { cycleLayout, toggleSwap } from './layout.js';
+import { closeFind, findStep, isFindOpen, openFind } from './find.js';
 
 /* linked scrolling: toggle + the two scroll surfaces */
 var syncBtnEl = $('#syncBtn');
@@ -47,6 +48,17 @@ document.addEventListener('keydown', function (e) {
     return;
   }
   /* Ctrl/Cmd+\ swaps the editor and the preview */
+  /* Ctrl/Cmd+F finds; Ctrl+H or Alt+Cmd+F finds and replaces; F3 / Ctrl/Cmd+G step on */
+  if (!e.isComposing && !document.querySelector('.modal:not([hidden])')) {
+    var fk = e.key.toLowerCase();
+    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && fk === 'f') { e.preventDefault(); openFind(false); return; }
+    if ((e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && fk === 'h') ||
+        (e.metaKey && e.altKey && !e.ctrlKey && e.code === 'KeyF')) { e.preventDefault(); openFind(true); return; }
+    if (isFindOpen() && (e.key === 'F3' || ((e.ctrlKey || e.metaKey) && !e.altKey && fk === 'g'))) {
+      e.preventDefault(); findStep(e.shiftKey ? -1 : 1); return;
+    }
+    if (isFindOpen() && e.key === 'Escape' && e.target === editor) { closeFind(); return; }
+  }
   if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && !e.isComposing && e.code === 'Backslash') {
     e.preventDefault();
     if (!document.querySelector('.modal:not([hidden])')) { toggleSwap(); }

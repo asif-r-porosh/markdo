@@ -28,9 +28,11 @@ test('e1. Edit menu sits after File, View follows it, and Edit lists Undo and Re
   const rows = await page.evaluate(function () {
     return Array.from(document.querySelectorAll('#mbEditMenu .dd-opt')).map(function (b) { return b.textContent.replace(/\s+/g, ' ').trim(); });
   });
-  assert.equal(rows.length, 2);
+  assert.equal(rows.length, 4);
   assert.match(rows[0], /^Undo.*Ctrl\/Cmd\+Z/);
   assert.match(rows[1], /^Redo.*Ctrl\+Y/);
+  assert.match(rows[2], /^Find.*Ctrl\/Cmd\+F/);
+  assert.match(rows[3], /^Find and replace/);
 });
 
 test('e2. Undo and Redo from the menu act on the editor and give focus back', async function () {

@@ -189,6 +189,22 @@
     </div>
   </div>
 
+  <div id="findBar" class="findbar" role="search" aria-label="Find and replace" hidden>
+    <button id="fdScope" class="fdbtn fdscope" type="button">Editor</button>
+    <input id="fdFind" class="fdin" type="text" placeholder="Find" aria-label="Find" spellcheck="false" autocomplete="off">
+    <button id="fdCase" class="fdbtn fdopt" type="button" aria-pressed="false" title="Match case" aria-label="Match case">Aa</button>
+    <button id="fdWord" class="fdbtn fdopt" type="button" aria-pressed="false" title="Whole word" aria-label="Whole word">W</button>
+    <span id="fdCount" class="fdcount" role="status" aria-live="polite"></span>
+    <button id="fdPrev" class="fdbtn" type="button" title="Find previous (Shift+Enter)" aria-label="Find previous">&uarr;</button>
+    <button id="fdNext" class="fdbtn" type="button" title="Find next (Enter)" aria-label="Find next">&darr;</button>
+    <span id="fdReplRow" class="fdrow">
+      <input id="fdRepl" class="fdin" type="text" placeholder="Replace" aria-label="Replace with" spellcheck="false" autocomplete="off">
+      <button id="fdReplOne" class="fdbtn" type="button">Replace</button>
+      <button id="fdReplAll" class="fdbtn" type="button">Replace all</button>
+    </span>
+    <button id="fdClose" class="fdbtn" type="button" title="Close (Esc)" aria-label="Close find">&times;</button>
+  </div>
+
   <main id="main">
     <section id="editorPane" aria-label="Markdown editor">
       <textarea id="editor" spellcheck="false" placeholder="Write Markdown here&hellip;"></textarea>

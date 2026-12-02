@@ -17,6 +17,7 @@ import { isDocDirty } from './document.js';
 import { splitDir } from './layout.js';
 import { refreshHighlight } from './highlight.js';
 import { updateMarkerNav } from './markers.js';
+import { onRendered as onFindRendered } from './find.js';
 
 /* --------------------------------------------------------- render ---- */
 export function readConfig() {
@@ -95,6 +96,7 @@ export function render() {
   if (syncOn) { reanchorPreview(); }
   updateStatus();
   updateMarkerNav(toks);
+  onFindRendered();
   deriveTitle();
   saveState();
 }

@@ -23,6 +23,7 @@ import './markers.js';
 import './hardbreak.js';
 import './dropopen.js';
 import './editorview.js';
+import './find.js';
 import './highlight.js';
 import './layout.js';
 import './events.js';
@@ -44,6 +45,7 @@ import { initMenubar } from './menubar.js';
 import { initHardBreaks } from './hardbreak.js';
 import { initMarkerNav } from './markers.js';
 import { initEditorView } from './editorview.js';
+import { initFind } from './find.js';
 import { startFontPack } from './fontpack.js';
 
 /* ------------------------------------------------------------ init ---- */
@@ -54,6 +56,7 @@ initSync();          /* after loadState: LS_SYNC wins over the reset */
 initLayout();        /* same for the saved pane layout */
 initTheme();
 initEditorView();    /* the reader's editor font, size and background */
+initFind();          /* the find bar: Ctrl/Cmd+F */
 initMarkerNav();     /* status bar arrows: previous / next page break and line break */
 initHardBreaks();   /* live: two trailing spaces become a backslash once the cursor leaves the line */
 render();

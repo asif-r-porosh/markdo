@@ -56,7 +56,7 @@
     --accent-ring: rgba(79,70,229,.35);
     --accent-contrast: #FFFFFF;
     --selection: rgba(79,70,229,.18);
-    --hl-head: #1D4ED8; --hl-code: #9A3412; --hl-link: #0E7490; --hl-mk: #6F6E69; --hl-pb: #7E22CE; --hl-cm: #8A8984;
+    --find-hit: #FFE58A; --find-cur: #FFB347; --hl-head: #1D4ED8; --hl-code: #9A3412; --hl-link: #0E7490; --hl-mk: #6F6E69; --hl-pb: #7E22CE; --hl-cm: #8A8984;
     --overlay: rgba(15,15,15,.38);
     --danger: #B42318;
     --danger-soft: rgba(180,35,24,.5);
@@ -82,7 +82,7 @@
     --accent-ring: rgba(129,140,248,.45);
     --accent-contrast: #1E1B4B;
     --selection: rgba(129,140,248,.32);
-    --hl-head: #8AB4FF; --hl-code: #F0A070; --hl-link: #5FC9D8; --hl-mk: #8F8E89; --hl-pb: #C9A5FF; --hl-cm: #7A7974;
+    --find-hit: #5A4A12; --find-cur: #9A6414; --hl-head: #8AB4FF; --hl-code: #F0A070; --hl-link: #5FC9D8; --hl-mk: #8F8E89; --hl-pb: #C9A5FF; --hl-cm: #7A7974;
     --overlay: rgba(0,0,0,.55);
     --danger: #F87171;
     --danger-soft: rgba(248,113,113,.45);
@@ -358,7 +358,7 @@
   body[data-split="e"] #splitter, body[data-split="p"] #splitter{ display: none; }
   body[data-split="e"] #editorPane, body[data-split="p"] #previewPane{ flex: 1 1 100% !important; }
 
-  #editor, #editorHl{
+  #editor, #editorHl, #editorFind{
     padding: 16px 18px; font-family: var(--editor-font); font-size: var(--editor-size, 13.5px); line-height: 1.6;
     tab-size: 2; letter-spacing: normal; font-weight: 400; font-style: normal;
   }
@@ -376,6 +376,45 @@
   #editorPane.hl #editorHl{ display: block; }
   #editorPane.hl #editor{ position: relative; z-index: 1; color: transparent; background: transparent; }
   #editorPane.hl #editor::selection{ color: transparent; }
+  /* find: the matches sit behind the text, in a copy of it (js/find.js) */
+  #editorFind{
+    display: none; position: absolute; top: 0; left: 0; bottom: 0; right: 0; margin: 0;
+    box-sizing: border-box; overflow: hidden; pointer-events: none;
+    white-space: pre-wrap; overflow-wrap: break-word; word-break: normal; color: transparent;
+  }
+  #editorPane.fd #editorFind{ display: block; }
+  #editorPane.fd #editor{ position: relative; z-index: 1; background: transparent; }
+  #editorFind mark{ background: var(--find-hit); color: transparent; border-radius: 2px; }
+  #editorFind mark.cur{ background: var(--find-cur); }
+  ::highlight(mdfind){ background-color: var(--find-hit); color: inherit; }
+  ::highlight(mdfind-cur){ background-color: var(--find-cur); color: inherit; }
+  @media print{
+    ::highlight(mdfind), ::highlight(mdfind-cur){ background-color: transparent; }
+  }
+  .findbar{
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 5px 14px;
+    background: var(--bg-surface); border-bottom: 1px solid var(--border, rgba(128,128,128,.25));
+    font-size: var(--fs-sm); color: var(--text-1);
+  }
+  .findbar[hidden]{ display: none; }
+  .fdrow{ display: inline-flex; align-items: center; gap: 6px; }
+  .fdrow[hidden]{ display: none; }
+  .fdin{
+    width: 190px; padding: 4px 8px; font: inherit; color: var(--text-1); background: var(--bg-app);
+    border: 1px solid var(--border, rgba(128,128,128,.35)); border-radius: 6px; outline: none;
+  }
+  .fdin:focus{ border-color: var(--accent); }
+  .fdbtn{
+    font: inherit; color: var(--text-2); background: transparent; cursor: pointer;
+    border: 1px solid transparent; border-radius: 6px; padding: 3px 8px; line-height: 1.3;
+  }
+  .fdbtn:hover:not(:disabled){ background: var(--bg-subtle); color: var(--text-1); }
+  .fdbtn:disabled{ opacity: .4; cursor: default; }
+  .fdbtn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+  .fdopt[aria-pressed="true"]{ background: var(--find-hit); color: var(--text-1); border-color: var(--accent); }
+  .fdscope{ border-color: var(--border, rgba(128,128,128,.35)); min-width: 66px; }
+  .fdcount{ min-width: 64px; color: var(--text-3); white-space: nowrap; }
+  .fdcount.none{ color: var(--danger, #B91C1C); }
   .hl-head{ color: var(--hl-head); }
   .hl-code{ color: var(--hl-code); }
   .hl-link{ color: var(--hl-link); }
