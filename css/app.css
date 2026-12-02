@@ -106,6 +106,10 @@
   #toolbar .brand{ font-weight: 600; font-size: var(--fs-lg); letter-spacing: .2px; margin-right: 6px; white-space: nowrap; }
   #toolbar .brand em{ color: var(--accent); font-style: normal; }
   .spacer{ flex: 1 1 auto; }
+  /* desktop app (overlay title bar): the traffic-light buttons sit over the left end of the first row */
+  #nativeMenuError{ padding: 4px 14px; font-size: 12px; background: #fde8e8; color: #7a1f1f; border-bottom: 1px solid #e3b3b3; user-select: text; }
+  body.desktop #toolbar{ padding-top: 6px; }
+  body.desktop #toolbar .trow:first-child{ padding-left: 68px; min-height: 28px; }
   /* segmented group on the toolbar's right side: [Line ↵][Page ↵][Save ✓] */
   .tb-group{
     display: inline-flex; align-items: stretch; flex: 0 0 auto;
@@ -170,6 +174,7 @@
   /* --------------------------------------- toolbar menubar ------------- */
   /* Row 1 hosts three cascading menus (File, Format, Layout) plus Save;
      row 2 holds the page furniture. Rows wrap on very narrow windows. */
+  body.native-menu .menubar{ display: none; }   /* the desktop app has the macOS menu bar instead */
   .menubar{ display: flex; align-items: center; gap: 6px; flex: 0 0 auto; flex-wrap: wrap; justify-content: center; max-width: 100%; }
   .dd-btn.menubtn{
     background: transparent; border-color: transparent; font-weight: 500; padding: 5px 10px;

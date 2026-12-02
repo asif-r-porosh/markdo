@@ -16,36 +16,38 @@ import { ddClose, ddLabel, ddOpenIdx } from './dropdowns.js';
    the old dropdowns used, so settings files, shortcuts and tests keep
    working unchanged. Page Setup also carries plain actions (the
    Header/Footer dialog). */
-var MB_MENUS = [
-  { btn: 'mbFileBtn', menu: 'mbFileMenu', actions: [
+/* title = name in the macOS menu bar (js/nativemenu.js); acc = its shortcut there; pre = a standard
+   macOS item used there in place of the action. The in-window panels ignore all three. */
+export var MB_MENUS = [
+  { btn: 'mbFileBtn', menu: 'mbFileMenu', title: 'File', actions: [
     { lab: 'New', fn: newDocument },
-    { lab: 'Open', fn: openDocument, hint: 'Ctrl/Cmd+O' },
-    { lab: 'Save', fn: saveMarkdown, hint: 'Ctrl/Cmd+S' },
+    { lab: 'Open', fn: openDocument, hint: 'Ctrl/Cmd+O', acc: 'CmdOrCtrl+O' },
+    { lab: 'Save', fn: saveMarkdown, hint: 'Ctrl/Cmd+S', acc: 'CmdOrCtrl+S' },
     { sep: true },
     { lab: 'Close', fn: closeDocument }
   ] },
-  { btn: 'mbEditBtn', menu: 'mbEditMenu', actions: [
-    { lab: 'Undo', fn: editorUndo, hint: 'Ctrl/Cmd+Z' },
-    { lab: 'Redo', fn: editorRedo, hint: 'Ctrl+Y \u00b7 Cmd+Shift+Z' },
+  { btn: 'mbEditBtn', menu: 'mbEditMenu', title: 'Edit', actions: [
+    { lab: 'Undo', fn: editorUndo, hint: 'Ctrl/Cmd+Z', pre: 'Undo' },
+    { lab: 'Redo', fn: editorRedo, hint: 'Ctrl+Y \u00b7 Cmd+Shift+Z', pre: 'Redo' },
     { sep: true },
-    { lab: 'Find', fn: function () { openFind(false); }, hint: 'Ctrl/Cmd+F', id: 'findBtn' },
-    { lab: 'Find and replace', fn: function () { openFind(true); }, hint: 'Ctrl+H \u00b7 Alt+Cmd+F', id: 'replBtn' }
+    { lab: 'Find', fn: function () { openFind(false); }, hint: 'Ctrl/Cmd+F', acc: 'CmdOrCtrl+F', id: 'findBtn' },
+    { lab: 'Find and replace', fn: function () { openFind(true); }, hint: 'Ctrl+H \u00b7 Alt+Cmd+F', acc: 'Alt+CmdOrCtrl+F', id: 'replBtn' }
   ] },
-  { btn: 'mbViewBtn', menu: 'mbViewMenu', actions: LAYOUTS.map(function (k) {
+  { btn: 'mbViewBtn', menu: 'mbViewMenu', title: 'View', actions: LAYOUTS.map(function (k) {
       return { lab: LAYOUT_NAMES[k], fn: function () { setLayout(k); }, radio: k, id: 'layout-' + k };
     }).concat([
       { sep: true },
-      { lab: 'Next layout', fn: function () { cycleLayout(1); }, hint: 'Ctrl/Cmd+]', pad: true },
-      { lab: 'Previous layout', fn: function () { cycleLayout(-1); }, hint: 'Ctrl/Cmd+[', pad: true },
+      { lab: 'Next layout', fn: function () { cycleLayout(1); }, hint: 'Ctrl/Cmd+]', acc: 'CmdOrCtrl+]', pad: true },
+      { lab: 'Previous layout', fn: function () { cycleLayout(-1); }, hint: 'Ctrl/Cmd+[', acc: 'CmdOrCtrl+[', pad: true },
       { sep: true },
-      { lab: 'Swap panes', fn: toggleSwap, hint: 'Ctrl/Cmd+\\', on: function () { return swapped; }, id: 'swapBtn' },
+      { lab: 'Swap panes', fn: toggleSwap, hint: 'Ctrl/Cmd+\\', acc: 'CmdOrCtrl+\\', on: function () { return swapped; }, id: 'swapBtn' },
       { lab: 'Outline', fn: toggleOutline, on: isOutlineOn, id: 'outlineBtn' }
   ]), pickersLast: true, pickers: [
     { sel: 'edFont', label: 'Editor font' },
     { sel: 'edSize', label: 'Editor size' },
     { sel: 'edBg',   label: 'Editor background' }
   ] },
-  { btn: 'mbFormatBtn', menu: 'mbFormatMenu', pickers: [
+  { btn: 'mbFormatBtn', menu: 'mbFormatMenu', title: 'Format', pickers: [
     { sel: 'docStyle',   label: 'Style' },
     { sel: 'headFont',   label: 'Header font' },
     { sel: 'bodyFont',   label: 'Body font' },
@@ -53,15 +55,15 @@ var MB_MENUS = [
     { sel: 'baseSize',   label: 'Base size' },
     { sel: 'lineHeight', label: 'Line height' }
   ] },
-  { btn: 'mbSetupBtn', menu: 'mbSetupMenu', pickers: [
+  { btn: 'mbSetupBtn', menu: 'mbSetupMenu', title: 'Page Setup', pickers: [
     { sel: 'pageSize', label: 'Page' },
     { sel: 'margin',   label: 'Margins' }
   ], actions: [
     { sep: true },
     { lab: 'Header/Footer', fn: openHfDialog, hint: 'Running header/footer' }
   ] },
-  { btn: 'mbExportBtn', menu: 'mbExportMenu', actions: [
-    { lab: 'PDF',  fn: printWhenFontsReady, hint: 'Ctrl/Cmd+P', id: 'exportBtn' },
+  { btn: 'mbExportBtn', menu: 'mbExportMenu', title: 'Export', actions: [
+    { lab: 'PDF',  fn: printWhenFontsReady, hint: 'Ctrl/Cmd+P', acc: 'CmdOrCtrl+P', id: 'exportBtn' },
     { lab: 'DOCX', fn: exportDocx, id: 'docxBtn', tip: 'Fonts are not kept in a DOCX; Word uses its own. For exact fonts, export a PDF.' }
   ] }
 ];

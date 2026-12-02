@@ -43,6 +43,8 @@ import { initLayout } from './layout.js';
 import { isDocDirty, loadState } from './document.js';
 import { buildDropdowns } from './dropdowns.js';
 import { initMenubar } from './menubar.js';
+import { installNativeMenu } from './nativemenu.js';
+import { installNativeOpen } from './nativeopen.js';
 import { initHardBreaks } from './hardbreak.js';
 import { initMarkerNav } from './markers.js';
 import { initEditorView } from './editorview.js';
@@ -62,7 +64,9 @@ initFind();          /* the find bar: Ctrl/Cmd+F */
 initOutline();       /* the outline side bar, if the reader left it on */
 initMarkerNav();     /* status bar arrows: previous / next page break and line break */
 initHardBreaks();   /* live: two trailing spaces become a backslash once the cursor leaves the line */
+installNativeMenu(window.__TAURI__);   /* desktop app only: the macOS menu bar, built from the menubar data */
 render();
+installNativeOpen(window.__TAURI__);   /* desktop app only: a .md file handed over by macOS opens now */
 
 /* webfonts landing after first paint change text metrics; re-paginate once
    so the page breaks match the real faces (flag observable for tests) */

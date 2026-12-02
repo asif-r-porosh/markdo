@@ -4,6 +4,31 @@
    handle.getFile() / handle.createWritable(), so they need no changes.
    In a normal browser window.__TAURI__ is absent and this file does nothing. */
 
+function baseNameOf(p) { return String(p).split(/[\\/]/).pop(); }
+
+/* a file handle (the shape document.js expects) for a path on disk: read it, or write it back in place */
+export function nativeHandle(fs, path) {
+  return {
+    kind: 'file',
+    name: baseNameOf(path),
+    path: path,
+    getFile: function () {
+      return fs.readFile(path).then(function (bytes) { return new File([bytes], baseNameOf(path)); });
+    },
+    createWritable: function () {
+      var parts = [];
+      return Promise.resolve({
+        write: function (data) { parts.push(data); return Promise.resolve(); },
+        close: function () {
+          return new Blob(parts).arrayBuffer().then(function (buf) {
+            return fs.writeFile(path, new Uint8Array(buf));
+          });
+        }
+      });
+    }
+  };
+}
+
 export function installNativeFiles(T) {
   var dialog = T && T.dialog, fs = T && T.fs;
   if (!dialog || !fs) { return false; }
@@ -28,27 +53,7 @@ export function installNativeFiles(T) {
     return out;
   }
 
-  function makeHandle(path) {
-    return {
-      kind: 'file',
-      name: baseName(path),
-      path: path,
-      getFile: function () {
-        return fs.readFile(path).then(function (bytes) { return new File([bytes], baseName(path)); });
-      },
-      createWritable: function () {
-        var parts = [];
-        return Promise.resolve({
-          write: function (data) { parts.push(data); return Promise.resolve(); },
-          close: function () {
-            return new Blob(parts).arrayBuffer().then(function (buf) {
-              return fs.writeFile(path, new Uint8Array(buf));
-            });
-          }
-        });
-      }
-    };
-  }
+  function makeHandle(path) { return nativeHandle(fs, path); }
 
   window.showOpenFilePicker = function (opts) {
     opts = opts || {};
@@ -75,4 +80,18 @@ export function installNativeFiles(T) {
   return true;
 }
 
-if (typeof window !== 'undefined' && window.__TAURI__) { installNativeFiles(window.__TAURI__); }
+/* The window has an overlay title bar (tauri.conf.json): the toolbar runs to the top edge, the traffic-light
+   buttons sit over its left end, and the empty parts of the toolbar drag the window. */
+export function installDesktopChrome(T) {
+  if (!T || !document.body) { return false; }
+  document.body.classList.add('desktop');
+  ['#toolbar', '#toolbar .trow', '#toolbar .brand', '#toolbar .spacer'].forEach(function (q) {
+    Array.prototype.forEach.call(document.querySelectorAll(q), function (el) { el.setAttribute('data-tauri-drag-region', ''); });
+  });
+  return true;
+}
+
+if (typeof window !== 'undefined' && window.__TAURI__) {
+  installNativeFiles(window.__TAURI__);
+  installDesktopChrome(window.__TAURI__);
+}

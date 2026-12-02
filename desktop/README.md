@@ -8,6 +8,15 @@ the window loads `dist/`, which `scripts/stage.sh` builds from the repo root.
   read/write the chosen file, print).
 - `../js/native.js`: inside the app, swaps the browser file pickers for native macOS dialogs.
   In a browser it does nothing. `document.js` and `export.js` are untouched.
+- `../js/nativemenu.js`: builds the macOS menu bar from the same `MB_MENUS` data the in-window
+  menus use (File, Edit, View, Format, Page Setup, Export, plus the MarkDo and Window menus).
+  Ticks follow the state; the in-window bar is hidden inside the app only.
+- `../js/nativeopen.js` + `src/main.rs`: `.md` / `.markdown` are associated with the app. macOS hands
+  the path to Rust (`RunEvent::Opened`), Rust allows that one file in the fs scope and keeps it until
+  the page calls `take_opened`; the file then opens like a dropped file (unsaved-changes guard,
+  Save writes back to it).
+- Window: overlay title bar (`titleBarStyle: Overlay`, hidden title) with the toolbar as drag region,
+  and `tauri-plugin-window-state` remembers size and position.
 
 ## Build
 

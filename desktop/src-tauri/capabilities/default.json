@@ -1,11 +1,13 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "MarkDo main window: native open/save dialogs, file read/write, print",
+  "description": "MarkDo main window: native open/save dialogs, file read/write, print, drag by the toolbar, remembered window position",
   "windows": ["main"],
   "permissions": [
     "core:default",
     "core:webview:allow-print",
+    "core:window:allow-start-dragging",
+    "window-state:default",
     "dialog:allow-open",
     "dialog:allow-save",
     "fs:allow-read-file",
