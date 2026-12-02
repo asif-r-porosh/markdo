@@ -305,19 +305,29 @@
   #main{ display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; }
   /* outline side bar: left of both panes, off until the View menu turns it on (js/outline.js) */
   #outline{
-    display: none; flex: 0 0 220px; width: 220px; flex-direction: column; min-height: 0;
+    display: none; flex: 0 0 var(--outline-w, 220px); width: var(--outline-w, 220px); max-width: 50vw;
+    flex-direction: column; min-height: 0; position: relative;
     background: var(--bg-surface); border-right: 1px solid var(--border);
   }
+  /* the drag handle sits on the bar's right edge, like the splitter between the panes */
+  #outlineGrip{
+    position: absolute; top: 0; bottom: 0; right: -4px; width: 8px; cursor: col-resize; z-index: 5;
+    background: transparent; transition: background var(--t-fast) var(--ease);
+  }
+  #outlineGrip:hover, #outlineGrip:focus-visible, body.dragging #outlineGrip{ background: var(--accent-soft); }
+  #outlineGrip:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
   body.outline-on #outline{ display: flex; }
   .ol-head{
     display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 12px;
     font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); flex: 0 0 auto;
   }
-  .ol-list{ flex: 1 1 auto; overflow: auto; padding: 0 4px 8px; }
+  /* scrolls both ways when a heading is longer than the bar; the bars show only when needed */
+  .ol-list{ flex: 1 1 auto; min-height: 0; overflow: auto; padding: 0 4px 8px; }
   .ol-item{
-    display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 5px;
+    display: block; width: max-content; min-width: 100%; box-sizing: border-box; text-align: left;
+    background: transparent; border: 0; border-radius: 5px;
     padding: 3px 8px; font: inherit; font-size: var(--fs-sm); color: var(--text-1); cursor: pointer;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap;
   }
   .ol-item:hover{ background: var(--bg-subtle); }
   .ol-item:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }

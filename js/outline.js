@@ -5,11 +5,16 @@
    is kept in this browser only, never in the .md. */
 import { $, editor } from './dom.js';
 import { buildLineMap } from './linemap.js';
-import { revealEditorLine, revealPreviewLine, syncOn } from './scrollsync.js';
+import { measureEditorLines, reanchorPreview, revealEditorLine, revealPreviewLine, syncOn } from './scrollsync.js';
+import { scheduleZoom, updateZoom } from './zoom.js';
 
 var LS_OUTLINE = 'mdpdf.outline';
+var LS_WIDTH = 'mdpdf.outlinew';
+var W_MIN = 140;
 var listEl = $('#outlineList');
 var closeBtn = $('#outlineClose');
+var panel = $('#outline');
+var grip = $('#outlineGrip');
 var shown = false;
 var lastToks = null;
 
@@ -81,7 +86,7 @@ function lineStart(line0) {
   return pos;
 }
 
-function go(line) {
+function jump(line, settle) {
   var pos = lineStart(line - 1);
   editor.focus({ preventScroll: true });
   editor.setSelectionRange(pos, pos);
@@ -89,13 +94,25 @@ function go(line) {
      goes to the editor's top and the preview lines up with it; without linking
      (or with the editor hidden) each pane is moved on its own */
   var linked = syncOn && document.body.getAttribute('data-split') !== 'p';
+  measureEditorLines();           /* the bar may have just changed the editor's width: measure the lines again first */
   revealEditorLine(line - 1, linked);
   if (!linked) { revealPreviewLine(line); }
+  else if (settle) { reanchorPreview(); }   /* the editor may not have moved this time, so the preview is lined up by hand */
+}
+
+var lastLayout = 0;               /* when the bar last opened or changed width */
+function go(line) {
+  jump(line);
+  /* right after the bar opens or is resized, zoom and line measuring are still settling
+     (timers in zoom.js and scrollsync.js); once they have, put the heading in place again */
+  if (Date.now() - lastLayout < 800) { setTimeout(function () { jump(line, true); }, 250); }
 }
 
 export function setOutline(on, persist) {
   shown = !!on;
+  lastLayout = Date.now();
   document.body.classList.toggle('outline-on', shown);
+  updateZoom();                   /* the preview pane just got narrower or wider; the scroll map follows at once */
   if (shown) { paint(lastToks || buildLineMap(editor.value)); }
   if (persist !== false) {
     try { localStorage.setItem(LS_OUTLINE, shown ? '1' : '0'); } catch (e) { /* storage unavailable */ }
@@ -104,11 +121,65 @@ export function setOutline(on, persist) {
 
 export function toggleOutline() { setOutline(!shown); }
 
+/* ---- width: drag the right edge, arrow keys on the handle, double-click resets ---- */
+function clampW(w) {
+  return Math.round(Math.min(Math.max(W_MIN, w), Math.max(W_MIN, window.innerWidth / 2)));
+}
+function setWidth(w, persist) {
+  var v = clampW(w);
+  lastLayout = Date.now();
+  document.documentElement.style.setProperty('--outline-w', v + 'px');
+  if (persist) {
+    try { localStorage.setItem(LS_WIDTH, String(v)); } catch (e) { /* storage unavailable */ }
+  }
+  return v;
+}
+function resetWidth() {
+  document.documentElement.style.removeProperty('--outline-w');
+  try { localStorage.removeItem(LS_WIDTH); } catch (e) { /* storage unavailable */ }
+  updateZoom();
+}
+function initWidth() {
+  var saved = null;
+  try { saved = parseInt(localStorage.getItem(LS_WIDTH), 10); } catch (e) { /* ignore */ }
+  if (saved >= W_MIN) { setWidth(saved, false); }
+  var dragging = false;
+  grip.addEventListener('pointerdown', function (e) {
+    dragging = true;
+    grip.setPointerCapture(e.pointerId);
+    document.body.classList.add('dragging');
+    e.preventDefault();
+  });
+  grip.addEventListener('pointermove', function (e) {
+    if (!dragging) { return; }
+    setWidth(e.clientX - panel.getBoundingClientRect().left, false);
+    scheduleZoom();
+  });
+  function end() {
+    if (!dragging) { return; }
+    dragging = false;
+    document.body.classList.remove('dragging');
+    setWidth(panel.getBoundingClientRect().width, true);
+    updateZoom();
+  }
+  grip.addEventListener('pointerup', end);
+  grip.addEventListener('pointercancel', end);
+  grip.addEventListener('dblclick', resetWidth);
+  grip.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') { return; }
+    e.preventDefault();
+    var w = panel.getBoundingClientRect().width + (e.key === 'ArrowRight' ? 16 : -16);
+    setWidth(w, true);
+    scheduleZoom();
+  });
+}
+
 export function initOutline() {
   listEl.addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('.ol-item') : null;
     if (b) { go(parseInt(b.dataset.line, 10)); }
   });
   closeBtn.addEventListener('click', function () { setOutline(false); });
+  initWidth();
   setOutline(readSaved(), false);
 }

@@ -142,3 +142,77 @@ test('o6. swapping the panes leaves the outline on the far left', async function
   const o = await box(page, '#outline'), e = await box(page, '#editorPane'), p = await box(page, '#previewPane');
   assert.ok(o.r <= Math.min(e.l, p.l) + 1);
 });
+
+const drag = async function (page, toX) {
+  const g = await box(page, '#outlineGrip');
+  const y = g.t + 60;
+  const x0 = g.l + g.w / 2;
+  await page.mouse.move(x0, y);
+  await page.mouse.down();
+  await page.mouse.move((x0 + toX) / 2, y);
+  await page.mouse.move(toX, y);
+  await page.mouse.up();
+};
+
+test('o7. the bar is resized by dragging its right edge, within limits, and the choice is remembered', async function () {
+  const { page } = await H.openApp(env);
+  await H.setDoc(page, '# One\n\n## Two\n');
+  await turnOn(page);
+  assert.equal(Math.round((await box(page, '#outline')).w), 220);
+  const o0 = await box(page, '#outline');
+  await drag(page, o0.l + 320);
+  assert.ok(Math.abs((await box(page, '#outline')).w - 320) <= 3, 'wider after a drag to the right');
+  assert.equal(await page.evaluate(function () { return localStorage.getItem('mdpdf.outlinew'); }), String(Math.round((await box(page, '#outline')).w)));
+  await drag(page, o0.l + 20);
+  assert.equal(Math.round((await box(page, '#outline')).w), 140, 'never narrower than 140px');
+  await drag(page, (await page.evaluate(function () { return window.innerWidth; })) - 10);
+  const w = await page.evaluate(function () { return window.innerWidth; });
+  assert.ok((await box(page, '#outline')).w <= w / 2 + 1, 'never wider than half the window');
+  await drag(page, o0.l + 300);
+  await page.reload();
+  await H.waitBooted(page);
+  assert.ok(Math.abs((await box(page, '#outline')).w - 300) <= 3, 'the width is back after a reload');
+});
+
+test('o8. double-click on the edge resets the width; the arrow keys on the handle resize too', async function () {
+  const { page } = await H.openApp(env);
+  await H.setDoc(page, '# One\n');
+  await turnOn(page);
+  const o0 = await box(page, '#outline');
+  await drag(page, o0.l + 300);
+  await page.dblclick('#outlineGrip');
+  assert.equal(Math.round((await box(page, '#outline')).w), 220);
+  assert.equal(await page.evaluate(function () { return localStorage.getItem('mdpdf.outlinew'); }), null);
+  await page.focus('#outlineGrip');
+  await page.keyboard.press('ArrowRight');
+  assert.equal(Math.round((await box(page, '#outline')).w), 236);
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(Math.round((await box(page, '#outline')).w), 204);
+});
+
+test('o9. a long heading scrolls sideways, many headings scroll down, and a short list shows no bars', async function () {
+  const { page } = await H.openApp(env);
+  await H.setDoc(page, '# One\n\n## Two\n');
+  await turnOn(page);
+  const bars = function () {
+    return page.evaluate(function () {
+      const l = document.getElementById('outlineList');
+      return { h: l.scrollWidth > l.clientWidth + 1, v: l.scrollHeight > l.clientHeight + 1 };
+    });
+  };
+  assert.deepEqual(await bars(), { h: false, v: false });
+  let md = '# A heading that is much longer than a narrow side bar can hold on one line without scrolling sideways\n\n';
+  for (let i = 0; i < 80; i++) { md += '## Heading number ' + i + '\n\n'; }
+  await H.setDoc(page, md);
+  await page.waitForFunction(function () { return document.querySelectorAll('#outlineList .ol-item').length > 60; });
+  assert.deepEqual(await bars(), { h: true, v: true });
+  const cut = await page.evaluate(function () {
+    const b = document.querySelector('#outlineList .ol-item');
+    return getComputedStyle(b).textOverflow;
+  });
+  assert.equal(cut, 'clip', 'the text is not cut with an ellipsis');
+  await page.evaluate(function () { document.getElementById('outlineList').scrollLeft = 80; });
+  await page.click('#outlineList .ol-item:has-text("Heading number 5")');
+  assert.equal(await page.evaluate(function () { return document.activeElement.id; }), 'editor', 'a click still jumps while scrolled');
+});

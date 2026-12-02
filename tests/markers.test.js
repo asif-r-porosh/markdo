@@ -38,11 +38,13 @@ test('b1. typing: two trailing spaces become a backslash once the text goes on; 
 
 test('b2. the line the cursor is on is left alone until the cursor leaves it', async function () {
   const { page } = await H.openApp(env);
-  await H.setDoc(page, 'one  \ntwo\n\nthree  \nfour');
+  /* text and caret are set in one step: a live pass that fires between the two (a slow machine) would convert line 1 first */
   await page.evaluate(function () {
     const e = document.querySelector('#editor');
     e.focus();
+    e.value = 'one  \ntwo\n\nthree  \nfour';
     e.setSelectionRange(3, 3);                 /* end of line 1, before its spaces */
+    e.dispatchEvent(new Event('input', { bubbles: true }));
   });
   await pause(page, 600);
   assert.equal(await value(page), 'one  \ntwo\n\nthree\\\nfour', 'line 1 waits, line 4 converts');
