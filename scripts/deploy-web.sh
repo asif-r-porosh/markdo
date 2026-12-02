@@ -2,6 +2,8 @@
 # Deploy MarkDo to Cloudflare Pages by direct upload: stage, upload, clean up.
 # Usage, from anywhere:  sh scripts/deploy-web.sh
 # First time on a machine: npx wrangler login
+# Always the "default" wrangler auth profile (see: wrangler auth list). The profile files live
+# under ~/.config, so a shell without XDG_CONFIG_HOME=$HOME/.config does not find them.
 set -eu
 cd "$(dirname "$0")/.."
 
@@ -17,5 +19,5 @@ if [ -n "$(git log '@{u}..HEAD' --oneline 2>/dev/null)" ]; then
 fi
 
 sh scripts/stage.sh
-npx wrangler pages deploy dist --project-name markdo
+npx wrangler pages deploy dist --project-name markdo --profile default
 echo "deployed"
