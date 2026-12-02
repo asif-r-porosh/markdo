@@ -123,7 +123,7 @@ export function paginate(blocks) {
   for (var i = 0; i < blocks.length; i++) {
     var b = blocks[i];
     if (b.pb) {
-      if (cur.count > 0) { breakPage(true); }
+      breakPage(true);                         /* a marker always starts a new page, content or not */
       continue;
     }
     if (b.lb) {
@@ -148,10 +148,8 @@ export function paginate(blocks) {
     }
   }
 
-  /* drop a trailing empty page (document ended with a break marker) */
-  if (cur && cur.count === 0 && pagesEl.children.length > 1) {
-    pagesEl.removeChild(cur.page);
-  }
+  /* a document that ends with a break marker keeps the empty page the marker
+     opened: the marker means "next page starts here", with or without text */
   if (!pagesEl.children.length) { newPage(); }
 }
 

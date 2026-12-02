@@ -178,3 +178,41 @@ test('DOCX export: valid package, well-formed XML, headings/lists/table/image/li
   });
   assert.deepEqual(page.errors, []);
 });
+
+test('page break at the end of the document keeps the empty page it opens (preview, PDF and DOCX agree)',
+  async function () {
+  const page = await app();
+  await H.setDoc(page, '# Page 1\n\n<!--pagebreak-->\n');
+  assert.equal(await H.previewPageCount(page), 2, 'trailing marker: page 1 plus an empty page 2');
+  const lastText = await page.evaluate(function () {
+    const pages = document.querySelectorAll('#pages .page');
+    return pages[pages.length - 1].querySelector('.blk, p, h1, h2') ? 'content' : 'empty';
+  });
+  assert.equal(lastText, 'empty', 'the second page has no content');
+  if (!(process.env.BROWSER && process.env.BROWSER !== 'chromium')) {
+    assert.equal(await H.pdfPageCount(page), 2, 'the PDF prints the empty page as well');
+  }
+  /* DOCX: the page-break paragraph is at the end of the body, so Word shows the same empty page */
+  await page.click('#mbExportBtn');
+  const dl = await H.pressAndDownload(page, function () { return page.click('#docxBtn'); });
+  const zip = await JSZip.loadAsync(fs.readFileSync(await dl.path()));
+  const doc = await zip.file('word/document.xml').async('string');
+  assert.ok(/w:br w:type="page"/.test(doc), 'document.xml holds a page break');
+  /* every marker is a page break, content or not: markers in a row and a marker at the top each open a page */
+  await H.setDoc(page, '# Page 1\n\n<!--pagebreak-->\n\n<!--pagebreak-->\n\n# Page 3\n');
+  assert.equal(await H.previewPageCount(page), 3, 'two markers in a row: a blank page between');
+  await H.setDoc(page, '# Page 1\n\n<!--pagebreak-->\n\n<!--pagebreak-->\n');
+  assert.equal(await H.previewPageCount(page), 3, 'two trailing markers: two empty pages');
+  await H.setDoc(page, '<!--pagebreak-->\n\n# Page 2\n');
+  assert.equal(await H.previewPageCount(page), 2, 'a marker at the top: an empty first page');
+  if (!(process.env.BROWSER && process.env.BROWSER !== 'chromium')) {
+    await H.setDoc(page, '# Page 1\n\n<!--pagebreak-->\n\n<!--pagebreak-->\n\n# Page 3\n');
+    assert.equal(await H.pdfPageCount(page), 3, 'the PDF keeps the blank page between');
+  }
+  /* guards: a marker followed by text still gives two pages, no marker gives one */
+  await H.setDoc(page, '# Page 1\n\n<!--pagebreak-->\n\n# page 2\n');
+  assert.equal(await H.previewPageCount(page), 2);
+  await H.setDoc(page, '# Page 1\n');
+  assert.equal(await H.previewPageCount(page), 1);
+  assert.deepEqual(page.errors, []);
+});
