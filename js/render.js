@@ -18,6 +18,7 @@ import { splitDir } from './layout.js';
 import { refreshHighlight } from './highlight.js';
 import { updateMarkerNav } from './markers.js';
 import { onRendered as onFindRendered } from './find.js';
+import { updateOutline } from './outline.js';
 
 /* --------------------------------------------------------- render ---- */
 export function readConfig() {
@@ -97,6 +98,7 @@ export function render() {
   updateStatus();
   updateMarkerNav(toks);
   onFindRendered();
+  updateOutline(toks);
   deriveTitle();
   saveState();
 }

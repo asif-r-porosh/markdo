@@ -172,11 +172,22 @@ export function measureEditorLines() {
 
 /* bring a logical editor line (0-based) into view, a third of the way down the pane;
    the scroll event then carries the preview along through the normal sync */
-export function revealEditorLine(i) {
+/* atTop: the line goes to the very top (so the linked preview lines up with it); otherwise a third of the way down */
+export function revealEditorLine(i, atTop) {
   if (!lineTops || i >= lineTops.length) { measureEditorLines(); }
   if (!lineTops || !lineTops.length) { return; }
   var y = lineTops[Math.min(i, lineTops.length - 1)];
-  editor.scrollTop = Math.max(0, y - Math.round(editor.clientHeight / 3));
+  editor.scrollTop = Math.max(0, y - (atTop ? 0 : Math.round(editor.clientHeight / 3)));
+}
+
+/* show a 1-based source line at the top of the preview (used when the editor does not carry it along) */
+export function revealPreviewLine(line) {
+  var y = anchorYForLine(line);
+  if (y == null) { return; }
+  var vp = viewport.getBoundingClientRect();
+  var pr = pagesEl.getBoundingClientRect();
+  var pad = pr.top - vp.top + viewport.scrollTop;
+  viewport.scrollTop = Math.max(0, pad + y * zoomScale - 18);
 }
 
 export function scheduleMeasure() {

@@ -24,6 +24,7 @@ import './hardbreak.js';
 import './dropopen.js';
 import './editorview.js';
 import './find.js';
+import './outline.js';
 import './highlight.js';
 import './layout.js';
 import './events.js';
@@ -46,6 +47,7 @@ import { initHardBreaks } from './hardbreak.js';
 import { initMarkerNav } from './markers.js';
 import { initEditorView } from './editorview.js';
 import { initFind } from './find.js';
+import { initOutline } from './outline.js';
 import { startFontPack } from './fontpack.js';
 
 /* ------------------------------------------------------------ init ---- */
@@ -57,6 +59,7 @@ initLayout();        /* same for the saved pane layout */
 initTheme();
 initEditorView();    /* the reader's editor font, size and background */
 initFind();          /* the find bar: Ctrl/Cmd+F */
+initOutline();       /* the outline side bar, if the reader left it on */
 initMarkerNav();     /* status bar arrows: previous / next page break and line break */
 initHardBreaks();   /* live: two trailing spaces become a backslash once the cursor leaves the line */
 render();

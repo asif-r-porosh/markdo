@@ -3,6 +3,7 @@ import { FONT_GROUPS, fontStack } from './fonts.js';
 import { closeDocument, newDocument, openDocument, saveMarkdown } from './document.js';
 import { openHfDialog } from './hfdialog.js';
 import { openFind } from './find.js';
+import { isOutlineOn, toggleOutline } from './outline.js';
 import { editorRedo, editorUndo } from './markers.js';
 import { exportDocx, printWhenFontsReady } from './export.js';
 import { cycleLayout, LAYOUT_NAMES, LAYOUTS, setLayout, splitDir, swapped, toggleSwap } from './layout.js';
@@ -37,7 +38,8 @@ var MB_MENUS = [
       { lab: 'Next layout', fn: function () { cycleLayout(1); }, hint: 'Ctrl/Cmd+]', pad: true },
       { lab: 'Previous layout', fn: function () { cycleLayout(-1); }, hint: 'Ctrl/Cmd+[', pad: true },
       { sep: true },
-      { lab: 'Swap panes', fn: toggleSwap, hint: 'Ctrl/Cmd+\\', on: function () { return swapped; }, id: 'swapBtn' }
+      { lab: 'Swap panes', fn: toggleSwap, hint: 'Ctrl/Cmd+\\', on: function () { return swapped; }, id: 'swapBtn' },
+      { lab: 'Outline', fn: toggleOutline, on: isOutlineOn, id: 'outlineBtn' }
   ]), pickersLast: true, pickers: [
     { sel: 'edFont', label: 'Editor font' },
     { sel: 'edSize', label: 'Editor size' },

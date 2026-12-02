@@ -37,8 +37,8 @@ test('v1. View menu lists the four layouts, ticks the current one, and the statu
     });
   });
   assert.deepEqual(rows.map(function (r) { return r.text; }),
-    ['Vertical split', 'Horizontal split', 'Editor only', 'Preview only', 'Next layout', 'Previous layout', 'Swap panes']);
-  assert.deepEqual(rows.slice(4).map(function (r) { return r.hint; }), ['Ctrl/Cmd+]', 'Ctrl/Cmd+[', 'Ctrl/Cmd+\\']);
+    ['Vertical split', 'Horizontal split', 'Editor only', 'Preview only', 'Next layout', 'Previous layout', 'Swap panes', 'Outline']);
+  assert.deepEqual(rows.slice(4).map(function (r) { return r.hint; }), ['Ctrl/Cmd+]', 'Ctrl/Cmd+[', 'Ctrl/Cmd+\\', '']);
   assert.deepEqual(await page.evaluate(function () {
     return Array.from(document.querySelectorAll('#mbViewMenu .mrow .mrow-lab')).map(function (e) { return e.textContent; });
   }), ['Editor font', 'Editor size', 'Editor background']);

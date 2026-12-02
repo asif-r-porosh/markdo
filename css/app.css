@@ -301,7 +301,28 @@
   #viewport::-webkit-scrollbar-corner{ background: transparent; }
 
   /* ---------------------------------------------------------- panes ---- */
-  #main{ display: flex; flex: 1 1 auto; min-height: 0; }
+  #work{ display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; }
+  #main{ display: flex; flex: 1 1 auto; min-height: 0; min-width: 0; }
+  /* outline side bar: left of both panes, off until the View menu turns it on (js/outline.js) */
+  #outline{
+    display: none; flex: 0 0 220px; width: 220px; flex-direction: column; min-height: 0;
+    background: var(--bg-surface); border-right: 1px solid var(--border);
+  }
+  body.outline-on #outline{ display: flex; }
+  .ol-head{
+    display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 12px;
+    font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); flex: 0 0 auto;
+  }
+  .ol-list{ flex: 1 1 auto; overflow: auto; padding: 0 4px 8px; }
+  .ol-item{
+    display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 5px;
+    padding: 3px 8px; font: inherit; font-size: var(--fs-sm); color: var(--text-1); cursor: pointer;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .ol-item:hover{ background: var(--bg-subtle); }
+  .ol-item:focus-visible{ outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ol-item[data-depth="1"]{ font-weight: 600; }
+  .ol-empty{ margin: 4px 12px; font-size: var(--fs-sm); color: var(--text-3); }
   #editorPane{ flex: 0 1 50%; min-width: 0; min-height: 0; display: flex; background: var(--ed-bg, var(--bg-surface)); position: relative; }
   #previewPane{ flex: 0 1 50%; min-width: 0; min-height: 0; display: flex; }
   #splitter{
@@ -645,8 +666,8 @@
     }
     html, body{ height: auto; overflow: visible; background: #fff; }
     #app{ display: block; height: auto; }
-    #toolbar, #editorPane, #splitter, #statusbar{ display: none !important; }
-    #main, #previewPane{ display: block; }
+    #toolbar, #editorPane, #splitter, #statusbar, #findBar, #outline{ display: none !important; }
+    #work, #main, #previewPane{ display: block; }
     /* every layout prints the preview, even when the View menu hides it on screen */
     #previewPane{ position: static !important; visibility: visible !important; width: auto !important; height: auto !important; pointer-events: auto !important; }
     #viewport{
