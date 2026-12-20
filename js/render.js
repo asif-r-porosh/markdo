@@ -43,6 +43,24 @@ export function readConfig() {
   };
 }
 
+/* x-height of a font stack as a fraction of the font size, measured on a canvas.
+   0 when the font is not usable yet (a re-render after the fonts load measures again). */
+var measureCtx = null;
+function xHeight(stack) {
+  if (!measureCtx) { measureCtx = document.createElement('canvas').getContext('2d'); }
+  measureCtx.font = '200px ' + stack;
+  var m = measureCtx.measureText('x');
+  return m && m.actualBoundingBoxAscent > 0 ? m.actualBoundingBoxAscent / 200 : 0;
+}
+/* The size (in em of the body text) at which inline code has the same x-height as the
+   body text; clamped so one odd font cannot make code tiny or huge. */
+export function codeScale(bodyStack, codeStack) {
+  var b = xHeight(bodyStack), c = xHeight(codeStack);
+  if (!b || !c) { return 0.88; }
+  var s = b / c;
+  return Math.round(Math.max(0.78, Math.min(1.08, s)) * 1000) / 1000;
+}
+
 function applyConfig(cfg) {
   var dims = PAGE_SIZES[cfg.size] || PAGE_SIZES.A4;
   var m = MARGIN_PRESETS[cfg.margin] != null ? MARGIN_PRESETS[cfg.margin] : 20;
@@ -61,6 +79,7 @@ function applyConfig(cfg) {
   rs.setProperty('--doc-code-font', cf);
   rs.setProperty('--doc-size', fs);
   rs.setProperty('--doc-lh', lh);
+  rs.setProperty('--code-scale', String(codeScale(bf, cf)));   /* inline code matches the body x-height */
   var rule = '@page { size: ' + dims[0] + 'mm ' + dims[1] + 'mm; margin: 0; }';
   $('#pageRule').textContent = rule;
   /* keep the attribute and the variable in step (setDocStyle is authoritative) */

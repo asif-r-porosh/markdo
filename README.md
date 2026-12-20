@@ -13,7 +13,8 @@ Live: https://markdo.uraal.online/
 - Linked scrolling between editor and preview
 - Page break and line break markers: `Ctrl/Cmd+Enter`, `Ctrl/Cmd+Shift+Enter`
 - Running header and footer, page numbers with a start offset
-- Document styles, heading / body / code fonts, base size, line height
+- 22 document styles: 11 themes (Default, GitHub, Academic, Sepia, Solarized, Gruvbox, Catppuccin, Flexoki, Atom One, Nord, Dracula), each with a light and a dark version; light ones are print friendly
+- Heading / body / code fonts, base size, line height
 - Bundled fonts (sans, serif, mono, Bangla) cached for offline use; no font CDN
 - PDF export through the browser's print dialog
 - DOCX export, built in the browser (fonts map to Calibri / Cambria / Consolas; PDF keeps fonts exactly)

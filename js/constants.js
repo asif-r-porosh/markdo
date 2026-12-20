@@ -14,16 +14,28 @@ export var MARGIN_PRESETS = { Narrow: 12, Normal: 20, Wide: 28 };
  * under html[data-docstyle="..."]; this list drives the dropdown and
  * validates the value that travels in the settings comment. */
 export var DOC_STYLES = [
-  { v: 'default',      label: 'Default (light)', paper: '#FFFFFF', text: '#111827' },
-  { v: 'github',       label: 'GitHub light',    paper: '#FFFFFF', text: '#1F2328' },
-  { v: 'github-dark',  label: 'GitHub dark',     paper: '#0D1117', text: '#E6EDF3' },
-  { v: 'solarized',    label: 'Solarized light', paper: '#FDF6E3', text: '#586E75' },
-  { v: 'sepia',        label: 'Sepia',           paper: '#F8F1E3', text: '#43382B' },
-  { v: 'academic',     label: 'Academic',        paper: '#FFFFFF', text: '#111827' },
-  { v: 'atom-dark',    label: 'Atom One dark',   paper: '#282C34', text: '#ABB2BF' },
-  { v: 'nord',         label: 'Nord',            paper: '#2E3440', text: '#D8DEE9' },
-  { v: 'dracula',      label: 'Dracula',         paper: '#282A36', text: '#F8F8F2' },
-  { v: 'gruvbox-dark', label: 'Gruvbox dark',    paper: '#282828', text: '#EBDBB2' }
+  { v: 'default',          label: 'Default light',              group: 'Default', mode: 'light', paper: '#FFFFFF', text: '#111827' },
+  { v: 'default-dark',     label: 'Default dark',               group: 'Default', mode: 'dark', paper: '#0F172A', text: '#E2E8F0' },
+  { v: 'github',           label: 'GitHub light',               group: 'GitHub', mode: 'light', paper: '#FFFFFF', text: '#1F2328' },
+  { v: 'github-dark',      label: 'GitHub dark',                group: 'GitHub', mode: 'dark', paper: '#0D1117', text: '#E6EDF3' },
+  { v: 'academic',         label: 'Academic light',             group: 'Academic', mode: 'light', paper: '#FFFFFF', text: '#000000' },
+  { v: 'academic-dark',    label: 'Academic dark',              group: 'Academic', mode: 'dark', paper: '#121212', text: '#EDEDED' },
+  { v: 'sepia',            label: 'Sepia light',                group: 'Sepia', mode: 'light', paper: '#FBF7EE', text: '#4A3F35' },
+  { v: 'sepia-dark',       label: 'Sepia dark',                 group: 'Sepia', mode: 'dark', paper: '#1E1913', text: '#E8DDC9' },
+  { v: 'solarized',        label: 'Solarized light',            group: 'Solarized', mode: 'light', paper: '#FDF7E5', text: '#47565C' },
+  { v: 'solarized-dark',   label: 'Solarized dark',             group: 'Solarized', mode: 'dark', paper: '#002B36', text: '#93A1A1' },
+  { v: 'gruvbox-light',    label: 'Gruvbox light',              group: 'Gruvbox', mode: 'light', paper: '#FDF8E1', text: '#3C3836' },
+  { v: 'gruvbox-dark',     label: 'Gruvbox dark',               group: 'Gruvbox', mode: 'dark', paper: '#282828', text: '#EBDBB2' },
+  { v: 'catppuccin-latte',  label: 'Catppuccin Latte light',     group: 'Catppuccin', mode: 'light', paper: '#F6F7FA', text: '#4C4F69' },
+  { v: 'catppuccin-mocha',  label: 'Catppuccin Mocha dark',      group: 'Catppuccin', mode: 'dark', paper: '#1E1E2E', text: '#CDD6F4' },
+  { v: 'flexoki',          label: 'Flexoki light',              group: 'Flexoki', mode: 'light', paper: '#FFFCF0', text: '#100F0F' },
+  { v: 'flexoki-dark',     label: 'Flexoki dark',               group: 'Flexoki', mode: 'dark', paper: '#100F0F', text: '#CECDC3' },
+  { v: 'atom-light',       label: 'Atom One light',             group: 'Atom One', mode: 'light', paper: '#FAFAFA', text: '#383A42' },
+  { v: 'atom-dark',        label: 'Atom One dark',              group: 'Atom One', mode: 'dark', paper: '#282C34', text: '#ABB2BF' },
+  { v: 'nord-light',       label: 'Nord light',                 group: 'Nord', mode: 'light', paper: '#F6F7FA', text: '#2E3440' },
+  { v: 'nord',             label: 'Nord dark',                  group: 'Nord', mode: 'dark', paper: '#2E3440', text: '#D8DEE9' },
+  { v: 'alucard',          label: 'Alucard light',              group: 'Dracula', mode: 'light', paper: '#FFFBEB', text: '#1F1F1F' },
+  { v: 'dracula',          label: 'Dracula dark',               group: 'Dracula', mode: 'dark', paper: '#282A36', text: '#F8F8F2' }
 ];
 export var DEFAULT_DOC_STYLE = 'default';
 export var PT_RE = /^\d+(\.\d+)?pt$/;

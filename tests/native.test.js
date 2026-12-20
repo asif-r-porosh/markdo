@@ -221,10 +221,12 @@ test('n10. native menu: a picker submenu lists the select options, ticks the cur
     var fmt = window.__menu.items[4];
     var style = fmt.items.filter(function (i) { return i.opts.text === 'Style'; })[0];
     var sel = document.getElementById('docStyle');
-    return { n: style.items.length, opts: sel.options.length, cur: style.items.filter(function (i) { return i.checked; }).map(function (i) { return i.opts.text; }),
+    var picks = style.items.filter(function (i) { return i.opts.enabled !== false; });   /* the rest are the theme headings */
+    return { n: picks.length, heads: style.items.length - picks.length, opts: sel.options.length, cur: style.items.filter(function (i) { return i.checked; }).map(function (i) { return i.opts.text; }),
       selected: sel.options[sel.selectedIndex].textContent };
   });
   assert.equal(info.n, info.opts);
+  assert.equal(info.heads, 11, 'one heading per theme');
   assert.deepEqual(info.cur, [info.selected]);
   const target = await page.evaluate(function () {
     var sel = document.getElementById('docStyle');

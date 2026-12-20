@@ -8,6 +8,7 @@ DOC_STYLES.forEach(function (d) {
   o.value = d.v;
   o.textContent = d.label;
   if (d.paper) { o.dataset.paper = d.paper; o.dataset.text = d.text || ''; }
+  if (d.group) { o.dataset.group = d.group; }   /* theme name: the dropdown shows one section per theme */
   docStyleSel.appendChild(o);
 });
 

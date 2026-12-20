@@ -29,6 +29,8 @@
     --doc-table-border: #cbd5e1;
     --doc-table-head-bg: #f1f5f9;
     --doc-hr: #cbd5e1;
+    --doc-mark-bg: #FEF08A;
+    --doc-mark-text: #111827;
 
     /* geometry */
     --r-sm: 4px; --r-md: 6px; --r-lg: 8px;
@@ -513,14 +515,26 @@
 
   /* --------------------------------- document style presets ----
      A preset only swaps --paper and the --doc-* tokens, so the on-screen
-     preview and the exported PDF stay pixel-identical. Light presets that
-     keep the white paper inherit --paper from :root; dark presets set it. */
+     preview and the exported PDF stay pixel-identical. Every theme has a
+     light and a dark version (BUS_RULE_002); light ones are print friendly:
+     paper brightness 0.93 or more, body text contrast 7 or more, every
+     other text colour 4.5 or more (tests/docstyles.test.js checks this).
+     The Default light style is the :root block above. */
+  html[data-docstyle="default-dark"]{
+    --paper:#0F172A; --doc-text:#E2E8F0; --doc-heading:#F8FAFC; --doc-link:#A5B4FC; --doc-muted:#94A3B8;
+    --doc-quote-border:#334155; --doc-quote-text:#CBD5E1;
+    --doc-code-bg:#1E293B; --doc-code-border:#334155;
+    --doc-pre-bg:#111B31; --doc-pre-border:#334155;
+    --doc-table-border:#334155; --doc-table-head-bg:#1E293B; --doc-hr:#334155;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
   html[data-docstyle="github"]{
-    --doc-text:#1F2328; --doc-heading:#1F2328; --doc-link:#0969DA; --doc-muted:#59636E;
+    --paper:#FFFFFF; --doc-text:#1F2328; --doc-heading:#1F2328; --doc-link:#0969DA; --doc-muted:#59636E;
     --doc-quote-border:#D1D9DE; --doc-quote-text:#59636E;
     --doc-code-bg:#F6F8FA; --doc-code-border:#D1D9DE;
     --doc-pre-bg:#F6F8FA; --doc-pre-border:#D1D9DE;
     --doc-table-border:#D1D9DE; --doc-table-head-bg:#F6F8FA; --doc-hr:#D1D9DE;
+    --doc-mark-bg:#FFF8C5; --doc-mark-text:#1F2328;
   }
   html[data-docstyle="github-dark"]{
     --paper:#0D1117; --doc-text:#E6EDF3; --doc-heading:#F0F6FC; --doc-link:#4493F8; --doc-muted:#9198A1;
@@ -528,55 +542,151 @@
     --doc-code-bg:#151B23; --doc-code-border:#3D444D;
     --doc-pre-bg:#151B23; --doc-pre-border:#3D444D;
     --doc-table-border:#3D444D; --doc-table-head-bg:#151B23; --doc-hr:#3D444D;
-  }
-  html[data-docstyle="solarized"]{
-    --paper:#FDF6E3; --doc-text:#657B83; --doc-heading:#073642; --doc-link:#268BD2; --doc-muted:#93A1A1;
-    --doc-quote-border:#93A1A1; --doc-quote-text:#586E75;
-    --doc-code-bg:#EEE8D5; --doc-code-border:rgba(7,54,66,.14);
-    --doc-pre-bg:#EEE8D5; --doc-pre-border:rgba(7,54,66,.14);
-    --doc-table-border:rgba(7,54,66,.28); --doc-table-head-bg:#EEE8D5; --doc-hr:#93A1A1;
-  }
-  html[data-docstyle="sepia"]{
-    --paper:#F8F1E3; --doc-text:#4A3F35; --doc-heading:#3B3228; --doc-link:#A05A2C; --doc-muted:#8A7E70;
-    --doc-quote-border:#D9CBB3; --doc-quote-text:#6B5D4F;
-    --doc-code-bg:#F1E7D2; --doc-code-border:#E0D3B8;
-    --doc-pre-bg:#F1E7D2; --doc-pre-border:#E0D3B8;
-    --doc-table-border:#D9CBB3; --doc-table-head-bg:#F1E7D2; --doc-hr:#D9CBB3;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
   }
   html[data-docstyle="academic"]{
-    --doc-text:#000000; --doc-heading:#000000; --doc-link:#000000; --doc-muted:#444444;
+    --paper:#FFFFFF; --doc-text:#000000; --doc-heading:#000000; --doc-link:#000000; --doc-muted:#444444;
     --doc-quote-border:#999999; --doc-quote-text:#222222;
     --doc-code-bg:#FFFFFF; --doc-code-border:#BBBBBB;
     --doc-pre-bg:#FFFFFF; --doc-pre-border:#BBBBBB;
     --doc-table-border:#999999; --doc-table-head-bg:#FFFFFF; --doc-hr:#999999;
+    --doc-mark-bg:#E6E6E6; --doc-mark-text:#000000;
   }
-  html[data-docstyle="atom-dark"]{
-    --paper:#282C34; --doc-text:#ABB2BF; --doc-heading:#DCDFE4; --doc-link:#61AFEF; --doc-muted:#5C6370;
-    --doc-quote-border:#3E4451; --doc-quote-text:#9DA5B4;
-    --doc-code-bg:#21252B; --doc-code-border:#3E4451;
-    --doc-pre-bg:#21252B; --doc-pre-border:#3E4451;
-    --doc-table-border:#3E4451; --doc-table-head-bg:#21252B; --doc-hr:#3E4451;
+  html[data-docstyle="academic-dark"]{
+    --paper:#121212; --doc-text:#EDEDED; --doc-heading:#FFFFFF; --doc-link:#FFFFFF; --doc-muted:#B3B3B3;
+    --doc-quote-border:#666666; --doc-quote-text:#DCDCDC;
+    --doc-code-bg:#1E1E1E; --doc-code-border:#444444;
+    --doc-pre-bg:#1E1E1E; --doc-pre-border:#444444;
+    --doc-table-border:#666666; --doc-table-head-bg:#1E1E1E; --doc-hr:#666666;
+    --doc-mark-bg:#4D4D4D; --doc-mark-text:#FFFFFF;
   }
-  html[data-docstyle="nord"]{
-    --paper:#2E3440; --doc-text:#D8DEE9; --doc-heading:#ECEFF4; --doc-link:#88C0D0; --doc-muted:#8A93A5;
-    --doc-quote-border:#4C566A; --doc-quote-text:#B5BFCE;
-    --doc-code-bg:#3B4252; --doc-code-border:#4C566A;
-    --doc-pre-bg:#3B4252; --doc-pre-border:#4C566A;
-    --doc-table-border:#4C566A; --doc-table-head-bg:#3B4252; --doc-hr:#4C566A;
+  html[data-docstyle="sepia"]{
+    --paper:#FBF7EE; --doc-text:#4A3F35; --doc-heading:#3B3228; --doc-link:#A05A2C; --doc-muted:#7B7063;
+    --doc-quote-border:#D9CBB3; --doc-quote-text:#6B5D4F;
+    --doc-code-bg:#F1E7D2; --doc-code-border:#E0D3B8;
+    --doc-pre-bg:#F1E7D2; --doc-pre-border:#E0D3B8;
+    --doc-table-border:#D9CBB3; --doc-table-head-bg:#F1E7D2; --doc-hr:#D9CBB3;
+    --doc-mark-bg:#F6E2A0; --doc-mark-text:#3B3228;
   }
-  html[data-docstyle="dracula"]{
-    --paper:#282A36; --doc-text:#F8F8F2; --doc-heading:#F8F8F2; --doc-link:#BD93F9; --doc-muted:#6272A4;
-    --doc-quote-border:#6272A4; --doc-quote-text:#6272A4;
-    --doc-code-bg:#21222C; --doc-code-border:#44475A;
-    --doc-pre-bg:#21222C; --doc-pre-border:#44475A;
-    --doc-table-border:#44475A; --doc-table-head-bg:#21222C; --doc-hr:#44475A;
+  html[data-docstyle="sepia-dark"]{
+    --paper:#1E1913; --doc-text:#E8DDC9; --doc-heading:#F4EAD5; --doc-link:#E0A96D; --doc-muted:#A89880;
+    --doc-quote-border:#4A4034; --doc-quote-text:#CFC3AD;
+    --doc-code-bg:#2A241C; --doc-code-border:#3E352A;
+    --doc-pre-bg:#2A241C; --doc-pre-border:#3E352A;
+    --doc-table-border:#4A4034; --doc-table-head-bg:#2A241C; --doc-hr:#4A4034;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
+  html[data-docstyle="solarized"]{
+    --paper:#FDF7E5; --doc-text:#47565C; --doc-heading:#073642; --doc-link:#2076B2; --doc-muted:#657474;
+    --doc-quote-border:#93A1A1; --doc-quote-text:#586E75;
+    --doc-code-bg:#EEE8D5; --doc-code-border:#DCD6C2;
+    --doc-pre-bg:#EEE8D5; --doc-pre-border:#DCD6C2;
+    --doc-table-border:#B7BBB3; --doc-table-head-bg:#EEE8D5; --doc-hr:#93A1A1;
+    --doc-mark-bg:#F3E3A0; --doc-mark-text:#073642;
+  }
+  html[data-docstyle="solarized-dark"]{
+    --paper:#002B36; --doc-text:#93A1A1; --doc-heading:#EEE8D5; --doc-link:#3094DA; --doc-muted:#7B9199;
+    --doc-quote-border:#586E75; --doc-quote-text:#93A1A1;
+    --doc-code-bg:#073642; --doc-code-border:#0F4A59;
+    --doc-pre-bg:#073642; --doc-pre-border:#0F4A59;
+    --doc-table-border:#586E75; --doc-table-head-bg:#073642; --doc-hr:#586E75;
+    --doc-mark-bg:#584D0B; --doc-mark-text:#FDF6E3;
+  }
+  html[data-docstyle="gruvbox-light"]{
+    --paper:#FDF8E1; --doc-text:#3C3836; --doc-heading:#282828; --doc-link:#076678; --doc-muted:#7C6F64;
+    --doc-quote-border:#D5C4A1; --doc-quote-text:#504945;
+    --doc-code-bg:#F2E5BC; --doc-code-border:#D5C4A1;
+    --doc-pre-bg:#F2E5BC; --doc-pre-border:#D5C4A1;
+    --doc-table-border:#BDAE93; --doc-table-head-bg:#F2E5BC; --doc-hr:#D5C4A1;
+    --doc-mark-bg:#F5D77A; --doc-mark-text:#282828;
   }
   html[data-docstyle="gruvbox-dark"]{
-    --paper:#282828; --doc-text:#EBDBB2; --doc-heading:#FBF1C7; --doc-link:#83A598; --doc-muted:#928374;
+    --paper:#282828; --doc-text:#EBDBB2; --doc-heading:#FBF1C7; --doc-link:#83A598; --doc-muted:#9A8C7E;
     --doc-quote-border:#504945; --doc-quote-text:#BDAE93;
     --doc-code-bg:#3C3836; --doc-code-border:#504945;
     --doc-pre-bg:#3C3836; --doc-pre-border:#504945;
     --doc-table-border:#504945; --doc-table-head-bg:#3C3836; --doc-hr:#504945;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
+  html[data-docstyle="catppuccin-latte"]{
+    --paper:#F6F7FA; --doc-text:#4C4F69; --doc-heading:#4C4F69; --doc-link:#1E66F5; --doc-muted:#6C6F85;
+    --doc-quote-border:#ACB0BE; --doc-quote-text:#5C5F77;
+    --doc-code-bg:#E6E9EF; --doc-code-border:#CCD0DA;
+    --doc-pre-bg:#E6E9EF; --doc-pre-border:#CCD0DA;
+    --doc-table-border:#BCC0CC; --doc-table-head-bg:#E6E9EF; --doc-hr:#CCD0DA;
+    --doc-mark-bg:#F6E3B4; --doc-mark-text:#464860;
+  }
+  html[data-docstyle="catppuccin-mocha"]{
+    --paper:#1E1E2E; --doc-text:#CDD6F4; --doc-heading:#CDD6F4; --doc-link:#89B4FA; --doc-muted:#A6ADC8;
+    --doc-quote-border:#585B70; --doc-quote-text:#BAC2DE;
+    --doc-code-bg:#181825; --doc-code-border:#313244;
+    --doc-pre-bg:#181825; --doc-pre-border:#313244;
+    --doc-table-border:#45475A; --doc-table-head-bg:#313244; --doc-hr:#45475A;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
+  html[data-docstyle="flexoki"]{
+    --paper:#FFFCF0; --doc-text:#100F0F; --doc-heading:#100F0F; --doc-link:#AF3029; --doc-muted:#6F6E69;
+    --doc-quote-border:#AF3029; --doc-quote-text:#403E3C;
+    --doc-code-bg:#F2F0E5; --doc-code-border:#E6E4D9;
+    --doc-pre-bg:#F2F0E5; --doc-pre-border:#E6E4D9;
+    --doc-table-border:#CECDC3; --doc-table-head-bg:#F2F0E5; --doc-hr:#CECDC3;
+    --doc-mark-bg:#F6E2A0; --doc-mark-text:#100F0F;
+  }
+  html[data-docstyle="flexoki-dark"]{
+    --paper:#100F0F; --doc-text:#CECDC3; --doc-heading:#E6E4D9; --doc-link:#E8705F; --doc-muted:#878580;
+    --doc-quote-border:#403E3C; --doc-quote-text:#B7B5AC;
+    --doc-code-bg:#1C1B1A; --doc-code-border:#343331;
+    --doc-pre-bg:#1C1B1A; --doc-pre-border:#343331;
+    --doc-table-border:#403E3C; --doc-table-head-bg:#1C1B1A; --doc-hr:#403E3C;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
+  html[data-docstyle="atom-light"]{
+    --paper:#FAFAFA; --doc-text:#383A42; --doc-heading:#232429; --doc-link:#2D6AF1; --doc-muted:#696C77;
+    --doc-quote-border:#D3D4D8; --doc-quote-text:#4F525E;
+    --doc-code-bg:#F0F0F1; --doc-code-border:#E5E5E6;
+    --doc-pre-bg:#F0F0F1; --doc-pre-border:#E5E5E6;
+    --doc-table-border:#D3D4D8; --doc-table-head-bg:#F0F0F1; --doc-hr:#D3D4D8;
+    --doc-mark-bg:#F5E6A8; --doc-mark-text:#232429;
+  }
+  html[data-docstyle="atom-dark"]{
+    --paper:#282C34; --doc-text:#ABB2BF; --doc-heading:#DCDFE4; --doc-link:#61AFEF; --doc-muted:#8C93A1;
+    --doc-quote-border:#3E4451; --doc-quote-text:#9DA5B4;
+    --doc-code-bg:#21252B; --doc-code-border:#3E4451;
+    --doc-pre-bg:#21252B; --doc-pre-border:#3E4451;
+    --doc-table-border:#3E4451; --doc-table-head-bg:#21252B; --doc-hr:#3E4451;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
+  html[data-docstyle="nord-light"]{
+    --paper:#F6F7FA; --doc-text:#2E3440; --doc-heading:#2E3440; --doc-link:#51739D; --doc-muted:#4C566A;
+    --doc-quote-border:#D8DEE9; --doc-quote-text:#3B4252;
+    --doc-code-bg:#E5E9F0; --doc-code-border:#D8DEE9;
+    --doc-pre-bg:#E5E9F0; --doc-pre-border:#D8DEE9;
+    --doc-table-border:#C5CCDA; --doc-table-head-bg:#E5E9F0; --doc-hr:#D8DEE9;
+    --doc-mark-bg:#EBCB8B; --doc-mark-text:#2E3440;
+  }
+  html[data-docstyle="nord"]{
+    --paper:#2E3440; --doc-text:#D8DEE9; --doc-heading:#ECEFF4; --doc-link:#88C0D0; --doc-muted:#949CAD;
+    --doc-quote-border:#4C566A; --doc-quote-text:#B5BFCE;
+    --doc-code-bg:#3B4252; --doc-code-border:#4C566A;
+    --doc-pre-bg:#3B4252; --doc-pre-border:#4C566A;
+    --doc-table-border:#4C566A; --doc-table-head-bg:#3B4252; --doc-hr:#4C566A;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
+  }
+  html[data-docstyle="alucard"]{
+    --paper:#FFFBEB; --doc-text:#1F1F1F; --doc-heading:#1F1F1F; --doc-link:#036A96; --doc-muted:#6C664B;
+    --doc-quote-border:#CFCFDE; --doc-quote-text:#4B4736;
+    --doc-code-bg:#F3EEDB; --doc-code-border:#E2DECA;
+    --doc-pre-bg:#F7F2DF; --doc-pre-border:#E2DECA;
+    --doc-table-border:#CFCFDE; --doc-table-head-bg:#F3EEDB; --doc-hr:#E2DECA;
+    --doc-mark-bg:#F1E49A; --doc-mark-text:#1F1F1F;
+  }
+  html[data-docstyle="dracula"]{
+    --paper:#282A36; --doc-text:#F8F8F2; --doc-heading:#F8F8F2; --doc-link:#BD93F9; --doc-muted:#8490B8;
+    --doc-quote-border:#6272A4; --doc-quote-text:#8490B8;
+    --doc-code-bg:#21222C; --doc-code-border:#44475A;
+    --doc-pre-bg:#21222C; --doc-pre-border:#44475A;
+    --doc-table-border:#44475A; --doc-table-head-bg:#21222C; --doc-hr:#44475A;
+    --doc-mark-bg:#5A4A12; --doc-mark-text:#FFF4CC;
   }
 
   /* markdown styles (shared by preview and PDF) */
@@ -610,16 +720,21 @@
     margin: 0; padding: .1em 0 .1em 1em; border-left: 3px solid var(--doc-quote-border); color: var(--doc-quote-text);
   }
   .page-content blockquote > .blk > *{ margin: 0; }
+  /* Inline marks (BACKLOG_030). Code and kbd are scaled so their x-height equals the
+     body text's x-height (--code-scale, measured in render.js for the chosen font pair),
+     share one padding and a thin border, and carry a line-height guard so no mark can
+     make its line taller. sup and sub are lifted without touching the line box. */
   .page-content code{
-    font-family: var(--doc-code-font); font-size: .86em; background: var(--doc-code-bg);
-    border: 1px solid var(--doc-code-border); border-radius: 3px; padding: 0 4px;
+    font-family: var(--doc-code-font); font-size: calc(1em * var(--code-scale, .88)); line-height: 1;
+    background: var(--doc-code-bg); border: 1px solid var(--doc-code-border); border-radius: .25em; padding: .05em .3em;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
   }
   .page-content pre{
     background: var(--doc-pre-bg); border: 1px solid var(--doc-pre-border); border-radius: 6px;
     padding: 10px 12px; overflow: hidden;
   }
   .page-content pre code{
-    display: block; background: none; border: 0; padding: 0; font-size: .82em; line-height: 1.5;
+    display: block; background: none; border: 0; padding: 0; font-size: calc(.95em * var(--code-scale, .88)); line-height: 1.5;
     /* long lines wrap (a block that fits on one page was clipped at the box edge) */
     white-space: pre-wrap; overflow-wrap: anywhere;
   }
@@ -631,7 +746,17 @@
   .page-content th{ background: var(--doc-table-head-bg); font-weight: 600; }
   .page-content img{ max-width: 100%; height: auto; }
   .page-content hr{ border: 0; border-top: 1px solid var(--doc-hr); margin: 0; }
-  .page-content kbd{ font-family: var(--doc-code-font); font-size: .82em; border: 1px solid var(--doc-table-border); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; }
+  .page-content kbd{
+    font-family: var(--doc-code-font); font-size: calc(1em * var(--code-scale, .88)); line-height: 1;
+    background: var(--doc-code-bg); border: 1px solid var(--doc-table-border); border-bottom-width: 2px;
+    border-radius: .25em; padding: .05em .3em;
+  }
+  .page-content mark{ background: var(--doc-mark-bg); color: var(--doc-mark-text); padding: 0 .15em; border-radius: .15em; line-height: 1; }
+  .page-content del,.page-content s{ color: var(--doc-muted); text-decoration-thickness: 1px; }
+  .page-content ins{ text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  .page-content sup,.page-content sub{ font-size: .75em; line-height: 0; position: relative; vertical-align: baseline; }
+  .page-content sup{ top: -.45em; }
+  .page-content sub{ bottom: -.2em; }
 
   /* ------------------------------------------------------ statusbar ---- */
   #statusbar{
