@@ -21,14 +21,13 @@ test('every bundled family in the menus loads regular, bold and italic', async f
       if (o.group === 'system' || o.group === 'bangla') { continue; }
       const fam = o.stack.match(/^"([^"]+)"/)[1];
       for (const spec of ['400 16px', '700 16px', 'italic 400 16px']) {
-        if (fam === 'Geist Serif' && spec.indexOf('italic') === 0) { continue; }   /* roman only */
         const faces = await document.fonts.load(spec + ' "' + fam + '"', 'Aa');
         out.push({ fam: fam, spec: spec, n: faces.length, st: faces.map(function (f) { return f.status; }).join() });
       }
     }
     return out;
   });
-  assert.equal(rows.length, 44, 'expected the whole lineup, got ' + rows.length + ' checks');
+  assert.equal(rows.length, 36, 'expected the whole lineup, got ' + rows.length + ' checks');
   const bad = rows.filter(function (r) { return r.n < 1 || r.st.indexOf('error') >= 0; });
   assert.deepEqual(bad, [], 'families that did not load');
 });
@@ -41,7 +40,7 @@ test('removed font keys in a saved document map to a bundled replacement', async
   const v = await page.evaluate(function () {
     return [document.querySelector('#headFont').value, document.querySelector('#bodyFont').value, document.querySelector('#codeFont').value];
   });
-  assert.deepEqual(v, ['dmsans', 'geistserif', 'jbm']);
+  assert.deepEqual(v, ['dmsans', 'sourceserif', 'jbm']);
 });
 
 test('size contract: every new static font file is at most 50 KB, no Nerd fonts', function () {
@@ -63,14 +62,14 @@ test('fonts/ and css/fonts.css agree on the file list, sw.js no longer precaches
   assert.equal(/'\.\/fonts\/[^']+\.woff2'/.test(sw), false, 'fonts belong to the page-filled font cache, not the shell list');
 });
 
-test('defaults are the Geist family: headings Geist Serif, body Geist, code Geist Mono', async function () {
+test('defaults: headings Source Serif 4, body Inter, code JetBrains Mono', async function () {
   const { page } = await H.openApp(env);
   const v = await page.evaluate(function () {
     return [document.querySelector('#headFont').value, document.querySelector('#bodyFont').value, document.querySelector('#codeFont').value,
       getComputedStyle(document.querySelector('.page-content')).fontFamily];
   });
-  assert.deepEqual(v.slice(0, 3), ['geistserif', 'geist', 'geistmono']);
-  assert.match(v[3], /^"?Geist"?,/);
+  assert.deepEqual(v.slice(0, 3), ['sourceserif', 'inter', 'jbm']);
+  assert.match(v[3], /^"?Inter"?,/);
 });
 
 test('Anek Bangla is bundled with its licence; SolaimanLipi is gone everywhere', async function () {
@@ -111,9 +110,9 @@ test('defaults: serif headings, sans body, mono code, 12pt, on a fresh start and
     });
   };
   const check = function (r, where) {
-    assert.deepEqual(r.sel, ['geistserif', 'geist', 'geistmono', '12pt'], where + ': dropdowns');
-    assert.match(r.headFam, /^"?Geist Serif"?/, where + ': heading font');
-    assert.match(r.bodyFam, /^"?Geist"?,/, where + ': body font');
+    assert.deepEqual(r.sel, ['sourceserif', 'inter', 'jbm', '12pt'], where + ': dropdowns');
+    assert.match(r.headFam, /^"?Source Serif 4"?/, where + ': heading font');
+    assert.match(r.bodyFam, /^"?Inter"?,/, where + ': body font');
     assert.equal(r.bodyPx, '16px', where + ': 12pt body text');
   };
   check(await read(), 'fresh start');
@@ -125,11 +124,29 @@ test('defaults: serif headings, sans body, mono code, 12pt, on a fresh start and
       el.dispatchEvent(new Event('change', { bubbles: true }));
     });
   });
-  assert.deepEqual((await read()).sel, ['inter', 'lora', 'geistmono', '9pt'], 'the changes took effect before File > New');
+  assert.deepEqual((await read()).sel, ['inter', 'lora', 'jbm', '9pt'], 'the changes took effect before File > New');
   await H.setDoc(page, '# Title\n\nSome body text.\n');
   await page.click('#mbFileBtn');
   await page.locator('#mbFileMenu').getByText('New', { exact: true }).click();
   await page.click('#closeDiscard');
   await H.setDoc(page, '# Title\n\nSome body text.\n');
   check(await read(), 'after File > New');
+});
+
+test('Geist is banned: no font files, no CSS, no menu entry, old keys map to a bundled face', async function () {
+  const files = fs.readdirSync(path.join(ROOT, 'fonts'));
+  assert.deepEqual(files.filter(function (f) { return /geist/i.test(f); }), [], 'no Geist files');
+  ['css/fonts.css', 'css/app.css', 'index.html'].forEach(function (f) {
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, f), 'utf8'), /geist/i, f);
+  });
+  const { page } = await H.openApp(env);
+  const r = await page.evaluate(async function () {
+    const m = await import('/js/fonts.js');
+    return {
+      keys: m.FONT_OPTIONS.map(function (o) { return o.v; }).filter(function (k) { return /geist/.test(k); }),
+      map: ['geist', 'geistserif', 'geistmono'].map(m.resolveFont)
+    };
+  });
+  assert.deepEqual(r.keys, []);
+  assert.deepEqual(r.map, ['inter', 'sourceserif', 'jbm']);
 });

@@ -83,8 +83,8 @@ test('s4. editor size, font and background change the editor only', async functi
   const docFont = await page.evaluate(function () { return getComputedStyle(document.documentElement).getPropertyValue('--doc-font'); });
   await viewPick(page, 'Editor size', '16');
   assert.equal(await css(page, '#editor', 'fontSize'), '16px');
-  await viewPick(page, 'Editor font', 'jbm');
-  assert.match(await css(page, '#editor', 'fontFamily'), /JetBrains Mono/);
+  await viewPick(page, 'Editor font', 'plexmono');
+  assert.match(await css(page, '#editor', 'fontFamily'), /IBM Plex Mono/);
   await viewPick(page, 'Editor background', 'warm');
   assert.equal(await page.evaluate(function () { return document.body.getAttribute('data-edbg'); }), 'warm');
   const bg = await css(page, '#editor', 'backgroundColor');
@@ -94,7 +94,7 @@ test('s4. editor size, font and background change the editor only', async functi
   assert.equal(await page.evaluate(function () { return getComputedStyle(document.documentElement).getPropertyValue('--doc-font'); }), docFont);
   const dl = await H.pressAndDownload(page, function () { return page.click('#saveBtn'); });
   const text = fs.readFileSync(await dl.path(), 'utf8');
-  assert.doesNotMatch(text, /edbg|editorview|jbm|"16"/);
+  assert.doesNotMatch(text, /edbg|editorview|plexmono|"16"/);
 });
 
 test('s5. the editor look is remembered across a reload; a stored value that no longer exists falls back', async function () {

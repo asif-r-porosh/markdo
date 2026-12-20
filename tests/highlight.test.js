@@ -34,14 +34,14 @@ const cls = function (page, c) {
   }, c);
 };
 
-test('hi1. the editor uses bundled Geist Mono', async function () {
+test('hi1. the editor uses bundled JetBrains Mono', async function () {
   const { page } = await H.openApp(env);
   const r = await page.evaluate(async function () {
-    await document.fonts.load('13.5px "Geist Mono"', 'abc');
+    await document.fonts.load('13.5px "JetBrains Mono"', 'abc');
     const ed = document.querySelector('#editor');
-    return { fam: getComputedStyle(ed).fontFamily, ok: document.fonts.check('13.5px "Geist Mono"', 'abc') };
+    return { fam: getComputedStyle(ed).fontFamily, ok: document.fonts.check('13.5px "JetBrains Mono"', 'abc') };
   });
-  assert.match(r.fam, /Geist Mono/);
+  assert.match(r.fam, /JetBrains Mono/);
   assert.ok(r.ok, 'face loaded');
 });
 

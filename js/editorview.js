@@ -7,7 +7,7 @@ import { fillEditorFontSelect, fontStack, resolveFont } from './fonts.js';
 import { scheduleMeasure } from './scrollsync.js';
 
 var LS_EDVIEW = 'mdpdf.editorview';
-var DEFAULTS = { font: 'geistmono', size: '13.5', bg: 'default' };
+var DEFAULTS = { font: 'jbm', size: '13.5', bg: 'default' };
 
 var fontSel = $('#edFont');
 var sizeSel = $('#edSize');

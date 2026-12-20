@@ -68,3 +68,15 @@ test('4. a long code block fills each page before it breaks', async function () 
   await H.setDoc(page, 'Intro\n\n```\n' + lines.join('\n') + '\n```\n');
   check(await gaps(page, '.cl'));
 });
+
+test('5. a long code line wraps inside the box instead of being cut off', async function () {
+  const page = await app();
+  const url = 'https://api.example.com/a2p-proxy-api/api/v1/createdCLI/cli.v3/' + 'segment/'.repeat(20);
+  await H.setDoc(page, '```bash\ncurl --location --request POST \'' + url + '\' \\\n  --header \'Content-Type: application/json\'\n```\n');
+  const r = await page.evaluate(function () {
+    const c = document.querySelector('.page-content pre code');
+    return { sw: c.scrollWidth, cw: c.clientWidth, h: c.getBoundingClientRect().height, lh: parseFloat(getComputedStyle(c).lineHeight) };
+  });
+  assert.ok(r.sw <= r.cw + 1, 'nothing sticks out to the right: ' + r.sw + ' vs ' + r.cw);
+  assert.ok(r.h > r.lh * 2.5, 'the long line took more than one visual line');
+});

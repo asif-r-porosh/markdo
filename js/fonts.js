@@ -6,19 +6,16 @@ import { bodyFontSel, codeFontSel, headFontSel } from './dom.js';
 export var FONT_OPTIONS = [
   /* Sans -- bundled faces (fonts/, OFL): identical rendering on every OS.
      Group drives the dropdown sections. */
-  { v: 'geist',    label: 'Geist',         group: 'sans', stack: '"Geist", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif' },
   { v: 'inter',    label: 'Inter',         group: 'sans', stack: '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' },
   { v: 'roboto',   label: 'Roboto',        group: 'sans', stack: '"Roboto", "Inter", -apple-system, "Segoe UI", sans-serif' },
   { v: 'plexsans', label: 'IBM Plex Sans', group: 'sans', stack: '"IBM Plex Sans", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif' },
   { v: 'dmsans',   label: 'DM Sans',       group: 'sans', stack: '"DM Sans", "Inter", -apple-system, "Segoe UI", Roboto, sans-serif' },
   /* Serif */
-  { v: 'geistserif',  label: 'Geist Serif',       group: 'serif', stack: '"Geist Serif", "Source Serif 4", Georgia, "Times New Roman", serif' },
   { v: 'sourceserif', label: 'Source Serif 4',    group: 'serif', stack: '"Source Serif 4", Georgia, "Times New Roman", serif' },
   { v: 'lora',        label: 'Lora',              group: 'serif', stack: '"Lora", "Source Serif 4", Georgia, serif' },
   { v: 'newsreader',  label: 'Newsreader',        group: 'serif', stack: '"Newsreader", "Source Serif 4", Georgia, serif' },
   { v: 'baskerville', label: 'Libre Baskerville', group: 'serif', stack: '"Libre Baskerville", "Source Serif 4", Georgia, serif' },
   /* Monospace */
-  { v: 'geistmono', label: 'Geist Mono',     group: 'mono', mono: true, stack: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' },
   { v: 'jbm',       label: 'JetBrains Mono', group: 'mono', mono: true, stack: '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' },
   { v: 'plexmono',  label: 'IBM Plex Mono',  group: 'mono', mono: true, stack: '"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' },
   { v: 'robotomono',label: 'Roboto Mono',    group: 'mono', mono: true, stack: '"Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' },
@@ -67,15 +64,16 @@ export var FONT_GROUPS = [
 var CODE_FONT_OPTIONS = [
   { v: 'sysmono', label: 'System mono', group: 'mono', mono: true, stack: 'ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace' }
 ];
-export var DEFAULT_HEAD_FONT = 'geistserif'; /* Geist family everywhere: serif headings, sans body, mono code */
-export var DEFAULT_BODY_FONT = 'geist';
-export var DEFAULT_CODE_FONT = 'geistmono';
+export var DEFAULT_HEAD_FONT = 'sourceserif'; /* serif headings, sans body, mono code: only faces with a real regular and bold */
+export var DEFAULT_BODY_FONT = 'inter';
+export var DEFAULT_CODE_FONT = 'jbm';
 
 /* Font keys that no longer exist (removed from the lineup) and the face a
    saved document or stored setting that names them now gets. */
 var FONT_ALIASES = {
   ss3: 'inter', manrope: 'dmsans',
-  gelasio: 'geistserif', literata: 'geistserif',
+  gelasio: 'sourceserif', literata: 'sourceserif',
+  geist: 'inter', geistserif: 'sourceserif', geistmono: 'jbm',   /* Geist was dropped (faked bold in the Mac PDF) */
   firanf: 'jbm', caskaydianf: 'sourcecode', plexmononf: 'plexmono'
 };
 export function resolveFont(key) {

@@ -58,7 +58,7 @@ test('h2. _headers: every path gets at most one Cache-Control; shell revalidates
   ['/', '/index.html', '/sw.js', '/manifest.json', '/css/app.css', '/js/main.js', '/vendor/marked.min.js'].forEach(function (p) {
     assert.equal(cc(p), 'no-cache', p);
   });
-  assert.match(cc('/fonts/geist-roman-latin-400.woff2') || '', /max-age=\d{6,}/);
+  assert.match(cc('/fonts/inter-roman-latin-400.woff2') || '', /max-age=\d{6,}/);
   assert.ok(rules.some(function (r) { return r.pat === '/*' && r.h['x-content-type-options'] === 'nosniff'; }));
 });
 
