@@ -76,7 +76,7 @@ function docxSaveName() {
   return docTitle(editor.value, 'markdown-document').replace(/\.md$/i, '') + '.docx';
 }
 
-function downloadDocxBlob(blob, fname) {
+export function downloadDocxBlob(blob, fname) {
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = fname;
@@ -88,9 +88,9 @@ function downloadDocxBlob(blob, fname) {
   }, 1500);
 }
 
-function pickAndSaveDocx(blob, fname) {
+export function pickAndSaveFile(blob, fname, types) {
   if (window.showSaveFilePicker) {
-    return window.showSaveFilePicker({ suggestedName: fname, types: DOCX_ACCEPT_TYPES })
+    return window.showSaveFilePicker({ suggestedName: fname, types: types || DOCX_ACCEPT_TYPES })
       .then(function (h) {
         return h.createWritable().then(function (w) {
           return w.write(blob).then(function () { return w.close(); });
@@ -398,7 +398,7 @@ export function exportDocx() {
         return buildDocxD(D, dom, map);
       });
     })
-    .then(function (r) { return pickAndSaveDocx(r.blob, r.fname); })
+    .then(function (r) { return pickAndSaveFile(r.blob, r.fname); })
     .catch(function (e) {
       window.alert('DOCX export failed: ' + ((e && e.message) || e));
     })

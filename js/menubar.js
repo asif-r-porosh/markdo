@@ -6,6 +6,7 @@ import { openFind } from './find.js';
 import { isOutlineOn, toggleOutline } from './outline.js';
 import { editorRedo, editorUndo } from './markers.js';
 import { exportDocx, printWhenFontsReady } from './export.js';
+import { exportHtml } from './htmlexport.js';
 import { cycleLayout, LAYOUT_NAMES, LAYOUTS, setLayout, splitDir, swapped, toggleSwap } from './layout.js';
 import { ddClose, ddLabel, ddOpenIdx } from './dropdowns.js';
 
@@ -64,7 +65,8 @@ export var MB_MENUS = [
   ] },
   { btn: 'mbExportBtn', menu: 'mbExportMenu', title: 'Export', actions: [
     { lab: 'PDF',  fn: printWhenFontsReady, hint: 'Ctrl/Cmd+P', acc: 'CmdOrCtrl+P', id: 'exportBtn' },
-    { lab: 'DOCX', fn: exportDocx, id: 'docxBtn', tip: 'Fonts are not kept in a DOCX; Word uses its own. For exact fonts, export a PDF.' }
+    { lab: 'DOCX', fn: exportDocx, id: 'docxBtn', tip: 'Fonts are not kept in a DOCX; Word uses its own. For exact fonts, export a PDF.' },
+    { lab: 'HTML', fn: exportHtml, id: 'htmlBtn', tip: 'One file with the style, fonts and images inside. Opens in any browser, no internet needed.' }
   ] }
 ];
 var mbRegistry = [];

@@ -18,6 +18,7 @@ Live: https://markdo.uraal.online/
 - Bundled fonts (sans, serif, mono, Bangla) cached for offline use; no font CDN
 - PDF export through the browser's print dialog
 - DOCX export, built in the browser (fonts map to Calibri / Cambria / Consolas; PDF keeps fonts exactly)
+- HTML export: one file with the chosen style, the fonts it needs and the images inside; no script, no network; prints with the chosen page size and margins
 - Page and style settings are saved in a comment at the top of the `.md` file and restored on open
 - Light and dark theme (`Ctrl/Cmd+Shift+L`), Undo / Redo in the Edit menu
 - Installable as an app; works offline after the first visit
