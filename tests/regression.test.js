@@ -456,3 +456,13 @@ test('13. DOCX: task-list boxes are real check marks, Bangla runs name a Bengali
   const styles = await zip.file('word/styles.xml').async('string');
   assert.match(styles, /w:cs="Nirmala UI"/);
 });
+
+test('14. document text has fi/ffi ligatures off, so text copied from a Mac PDF stays right', async function () {
+  const page = await app();
+  await H.setDoc(page, 'Insufficient Balance, identifier, field\n');
+  const ffs = await page.evaluate(function () {
+    return getComputedStyle(document.querySelector('.page-content')).fontFeatureSettings;
+  });
+  assert.match(ffs, /"liga"\s+0/);
+  assert.equal(/clig|calt/.test(ffs), false, 'Bangla shaping features stay on');
+});

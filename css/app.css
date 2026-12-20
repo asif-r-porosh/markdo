@@ -487,6 +487,10 @@
     font-size: var(--doc-size); line-height: var(--doc-lh); color: var(--doc-text);
     font-weight: 400;      /* the UI's 500 base stops at the app chrome */
     word-wrap: break-word; overflow-wrap: break-word;
+    /* No fi / ffi / fl ligatures: the macOS PDF writer maps a ligature glyph
+       to the wrong letters, so copied text came out as "Insuecient". Only
+       "liga" is switched off (not clig/calt), so Bangla shaping is untouched. */
+    font-feature-settings: "liga" 0;
   }
   .blk{ display: flow-root; padding-bottom: var(--gap); }
   .page-content > .blk > *{ margin: 0; }

@@ -346,7 +346,7 @@ function flowList(node) {
   while (idx < items.length) {
     f._el.appendChild(items[idx]);
     var h = f._w.offsetHeight;
-    if (h <= cur.remaining + 0.5) {
+    if (h - prev <= cur.remaining + 0.5) {   /* remaining is already net of what the holder holds */
       cur.remaining -= (h - prev);
       prev = h;
       idx += 1;
@@ -454,7 +454,7 @@ function flowTable(node) {
   while (i < rows.length) {
     f._el.tBodies[0].appendChild(rows[i]);
     var h = f._w.offsetHeight;
-    if (h <= cur.remaining + 0.5) {
+    if (h - prev <= cur.remaining + 0.5) {   /* remaining is already net of what the holder holds */
       cur.remaining -= (h - prev);
       prev = h;
       i += 1;
@@ -521,7 +521,7 @@ function flowPre(node) {
     }
     f._el.querySelector('code').appendChild(s);
     var h = f._w.offsetHeight;
-    if (h <= cur.remaining + 0.5) {
+    if (h - prev <= cur.remaining + 0.5) {   /* remaining is already net of what the holder holds */
       cur.remaining -= (h - prev);
       prev = h;
       i += 1;
